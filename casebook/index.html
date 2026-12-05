@@ -720,6 +720,21 @@ button.tv-print:hover{border-color:var(--accent)}
 .ix-md td:first-child,.ix-md th:first-child{text-align:left}
 /* daily report tab (nightly scanner + flow report) */
 .rp-sec{display:flex;flex-direction:column;gap:14px}
+.mk h2{margin:0;font-size:15px;display:inline-block;margin-right:10px} .mk .sub{color:var(--muted);font-size:12px} .mk .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.mk-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:8px}
+.mk-big{font-family:var(--f-display);font-size:40px;font-weight:800;line-height:1} .mk-calls{color:var(--win)} .mk-puts{color:var(--loss)} .mk-neither{color:var(--flat)}
+.mk-wt{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-family:var(--f-data);font-size:11px;white-space:nowrap}
+.mk-why{margin:6px 0;font-size:13px;max-width:100ch} .mk-why b{color:var(--muted);font-weight:600}
+.mk-tl{position:relative;height:22px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.04);margin-top:12px} .mk-tl i{position:absolute;top:0;bottom:0}
+.mk-dots{position:relative;height:14px;margin-top:3px} .mk-dots i{position:absolute;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--accent)}
+.mk-ax{display:flex;justify-content:space-between;font-family:var(--f-data);font-size:10px;color:var(--muted);margin-top:2px}
+.mk-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--muted);margin-top:6px} .mk-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;align-items:start}
+.mk-reads{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto} .mk-reads li{font-size:12.5px;border-left:3px solid var(--line);padding-left:9px} .mk-reads .t{font-family:var(--f-data);color:var(--muted);margin-right:6px}
+.mk-rules{margin:0;padding-left:18px;font-size:13px;display:grid;gap:5px}
+.mk-lad{display:grid;gap:4px} .mk-lad div{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px} .mk-lad .num{font-family:var(--f-data)} .mk-lad .spot{border-color:var(--accent);color:var(--accent)} .mk-lad .dim{color:var(--muted);font-size:11px;margin-left:6px}
+.mk-tiles{display:flex;flex-wrap:wrap;gap:6px} .mk-tile{border-radius:8px;padding:6px 9px;font-family:var(--f-data);font-size:12px;border:1px solid var(--line)} .mk-tile b{display:block;font-size:13px} .mk-tile.up{background:var(--win-bg)} .mk-tile.dn{background:var(--loss-bg)}
+.mk .stat .v.pos{color:var(--win)} .mk .stat .v.neg{color:var(--loss)}
 .st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
 .st-grid .panel{min-width:0;overflow-x:auto} .st-grid h2{margin:0 0 2px;font-size:15px} .st-grid .sub{color:var(--muted);font-size:12px;display:block;margin-bottom:8px}
 .st-t{width:100%;border-collapse:collapse;font-size:13px} .st-t th{font-size:11px;color:var(--muted);text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)} .st-t th:first-child,.st-t td:first-child{text-align:left}
@@ -783,7 +798,7 @@ table.gs-t tr.r-en td.k{box-shadow:inset 3px 0 0 var(--accent)} table.gs-t tr.r-
 <header class="top wrap">
   <div class="topbar">
     <div class="brand"><h1>Setup Library</h1><span>Gamma and options flow setups that led to big moves</span></div>
-    <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="cases" aria-selected="true">Library</button><button type="button" role="tab" data-tab="reads" aria-selected="false">Reads</button><button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist</button><button type="button" role="tab" data-tab="bt" aria-selected="false">Backtest</button><button type="button" role="tab" data-tab="st" aria-selected="false">Stats</button><button type="button" role="tab" data-tab="ix" aria-selected="false">Index flow</button><button type="button" role="tab" data-tab="sx" aria-selected="false">Stock flow</button><button type="button" role="tab" data-tab="rp" aria-selected="false">Daily report</button><button type="button" role="tab" data-tab="fd" aria-selected="false">Flow of the day</button><button type="button" role="tab" data-tab="gs" aria-selected="false">Gamma Setups</button><button type="button" role="tab" data-tab="ti" aria-selected="false">Trade Ideas</button></nav>
+    <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="cases" aria-selected="true">Library</button><button type="button" role="tab" data-tab="reads" aria-selected="false">Reads</button><button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist</button><button type="button" role="tab" data-tab="bt" aria-selected="false">Backtest</button><button type="button" role="tab" data-tab="st" aria-selected="false">Stats</button><button type="button" role="tab" data-tab="mk" aria-selected="false">Market</button><button type="button" role="tab" data-tab="ix" aria-selected="false">Index flow</button><button type="button" role="tab" data-tab="sx" aria-selected="false">Stock flow</button><button type="button" role="tab" data-tab="rp" aria-selected="false">Daily report</button><button type="button" role="tab" data-tab="fd" aria-selected="false">Flow of the day</button><button type="button" role="tab" data-tab="gs" aria-selected="false">Gamma Setups</button><button type="button" role="tab" data-tab="ti" aria-selected="false">Trade Ideas</button></nav>
     <button class="btn" id="btn-guide" type="button">Grading guide</button>
     <button class="btn" id="btn-export-json" type="button">Export JSON</button>
     <button class="btn" id="btn-export-csv" type="button">Export CSV</button>
@@ -950,6 +965,15 @@ table.gs-t tr.r-en td.k{box-shadow:inset 3px 0 0 var(--accent)} table.gs-t tr.r-
       <p class="hint" style="margin:8px 0 0">Real graded results from the library, with the scanner's own stop and exit. Win rate is wins out of wins plus losses; scratches are counted separately. Grades are the end-of-day grade (the grade seen at the alert is only stored from 11/23). Rows with under 10 setups are greyed: too few to trust. Nothing in the scanner changes from this page. Not financial advice.</p>
     </div>
     <div id="st-body" class="rp-sec"></div>
+  </div>
+</main>
+<main class="wrap" id="mk-view" hidden>
+  <div class="ix mk">
+    <div class="panel" style="padding:12px 16px">
+      <div class="ix-top"><div class="chips" id="mk-pick"></div><span class="hint" id="mk-upd"></span></div>
+      <p class="hint" style="margin:8px 0 0">A read of the market, not a signal. The Vibe is a label worked out from price and flow every 5 minutes; it never changes a setup's score, alert, stop or exit. Prices are about 15 minutes delayed. Times are Eastern. Not financial advice.</p>
+    </div>
+    <div id="mk-body" class="rp-sec"></div>
   </div>
 </main>
 <main class="wrap" id="fd-view" hidden>
@@ -2663,7 +2687,7 @@ let reads=[], readSel=null, readKind="intraday", comments=null;
 try{readSel=localStorage.getItem("casebook-read")}catch(e){}
 function setTab(t){
   document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  $("#cases-view").hidden=t!=="cases"&&t!=="bt";$("#reads-view").hidden=t!=="reads";$("#watch-view").hidden=t!=="watch";$("#ix-view").hidden=t!=="ix"&&t!=="sx";$("#rp-view").hidden=t!=="rp";$("#fd-view").hidden=t!=="fd";$("#st-view").hidden=t!=="st";$("#gs-view").hidden=t!=="gs";$("#ti-view").hidden=t!=="ti";
+  $("#cases-view").hidden=t!=="cases"&&t!=="bt";$("#reads-view").hidden=t!=="reads";$("#watch-view").hidden=t!=="watch";$("#ix-view").hidden=t!=="ix"&&t!=="sx";$("#rp-view").hidden=t!=="rp";$("#fd-view").hidden=t!=="fd";$("#st-view").hidden=t!=="st";$("#mk-view").hidden=t!=="mk";$("#gs-view").hidden=t!=="gs";$("#ti-view").hidden=t!=="ti";
   btOn=t==="bt";$("#bt-sec").hidden=!btOn;$("#list-sec").hidden=btOn;$("#live-sec").style.display=btOn?"none":"";
   ["#btn-export-json","#btn-export-csv","#lbl-import","#btn-new"].forEach(s=>$(s).style.display=t==="cases"?"":"none");
   try{localStorage.setItem("casebook-tab",t)}catch(e){}
@@ -2674,6 +2698,7 @@ function setTab(t){
   if(t==="rp")renderRP();
   if(t==="fd")renderFD();
   if(t==="st")renderST();
+  if(t==="mk")renderMK();
   if(t==="gs")renderGS();
   if(t==="ti")renderTI();
 }
@@ -3082,6 +3107,78 @@ function rpPick(id){rpSel=id;try{localStorage.setItem("casebook-rp",id)}catch(e)
 $("#rp-pick").onclick=e=>{const b=e.target.closest(".chip");if(b)rpPick(b.dataset.v)};
 $("#rp-pick").onchange=e=>{if(e.target.id==="rp-date")rpPick(e.target.value)};
 $("#rp-jump").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const el=$("#rp-s"+b.dataset.j);if(el)el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+/* ---------- market (The Vibe, positioning, net flow, flow map; market/{date} from scanner/market.py) ---------- */
+let mkDocs=[], mkSel=null, mkSym="QQQ", mkNF="all", mkFM="stocks";
+const MK_SIDE={calls:"Calls",puts:"Puts",neither:"Neither"};
+function mkM(v){v=+v;if(isNaN(v))return "–";const a=Math.abs(v);return (v>0?"+":v<0?"−":"")+"$"+(a>=1e9?(a/1e9).toFixed(2)+"B":a>=1e6?(a/1e6).toFixed(a>=1e8?0:1)+"M":Math.round(a/1e3)+"K")}
+function mkPx(v){return v==null||isNaN(+v)?"–":(+v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function mkSide(s){s=String(s||"neither").toLowerCase();return MK_SIDE[s]?s:"neither"}
+function mkLine(P,key,x,y,color,w){const pts=P.filter(p=>p[key]!=null&&!isNaN(+p[key]));return pts.length>1?`<polyline fill="none" stroke="${color}" stroke-width="${w||2}" stroke-linejoin="round" points="${pts.map(p=>x(p)+","+y(+p[key])).join(" ")}"/>`:""}
+function mkFlowSVG(P,open,close){
+  const W=900,H=260,L=64,R=58,T=10,B=22,x=p=>(L+(W-L-R)*Math.min(1,Math.max(0,(toMin(p.t)-open)/(close-open)))).toFixed(1);
+  const fv=P.flatMap(p=>[p.call,p.put]).filter(v=>v!=null).map(Number),mx=Math.max(1,...fv.map(Math.abs)),y=v=>(T+(H-T-B)*(1-(v+mx)/(2*mx))).toFixed(1);
+  const qv=P.map(p=>+p.qqq).filter(v=>!isNaN(v)&&v>0),q0=Math.min(...qv),q1=Math.max(...qv),yq=v=>(T+(H-T-B)*(1-(v-q0)/((q1-q0)||1))).toFixed(1);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Cumulative net call and put premium with QQQ price">
+    <line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"/>
+    <text x="${L-6}" y="${T+10}" text-anchor="end" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${mkM(mx)}</text><text x="${L-6}" y="${+y(0)+4}" text-anchor="end" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">$0</text><text x="${L-6}" y="${H-B}" text-anchor="end" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${mkM(-mx)}</text>
+    ${qv.length>1?`<text x="${W-R+6}" y="${T+10}" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${mkPx(q1)}</text><text x="${W-R+6}" y="${H-B}" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${mkPx(q0)}</text>`+mkLine(P.filter(p=>+p.qqq>0),"qqq",x,yq,"#b4b4bc",1.5):""}
+    ${mkLine(P,"call",x,y,"#5be49b")}${mkLine(P,"put",x,y,"#ff6f61")}
+    ${[0,.25,.5,.75,1].map(f=>{const m=Math.round((open+f*(close-open))/5)*5;return `<text x="${(L+(W-L-R)*f).toFixed(0)}" y="${H-5}" text-anchor="middle" font-size="10" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${Math.floor(m/60)>12?Math.floor(m/60)-12:Math.floor(m/60)}:${String(m%60).padStart(2,"0")}</text>`}).join("")}
+  </svg>`;
+}
+function renderMK(){
+  const body=$("#mk-body");if(!body)return;
+  const list=mkDocs.filter(d=>d&&d.date).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  if(!list.find(d=>d.id===mkSel))mkSel=(list.find(d=>!d.sample)||list[0]||{}).id||null;
+  const d=list.find(x=>x.id===mkSel);
+  $("#mk-pick").innerHTML=list.slice(0,8).map(x=>`<button type="button" class="chip" data-d="${esc(x.id)}" aria-pressed="${x.id===mkSel}">${esc(shortDate(x.date))}${x.sample?" sample":""}</button>`).join("");
+  $("#mk-upd").textContent=d&&d.updatedAt?"Updated "+ago(d.updatedAt):"";
+  if(!d){body.innerHTML=`<div class="ix-empty"><b>No market read yet.</b><br>The first one appears a few minutes after 9:46 AM ET on the next session, while the Mac is awake.</div>`;return}
+  const open=570,close=toMin((d.session||{}).close)||960,pct=t=>Math.min(100,Math.max(0,100*((toMin(t)??open)-open)/(close-open)));
+  const V=(d.vibe||{}).qqq||{},R=Array.isArray(V.reads)?V.reads.filter(r=>r&&r.t):[],now=V.now&&V.now.side?V.now:R[R.length-1];
+  const chg=R.filter((r,i)=>i===0||mkSide(r.side)!==mkSide(R[i-1].side)||(r.weight||"")!==(R[i-1].weight||""));
+  let since="";for(let i=R.length-1;i>=0;i--){if(now&&mkSide(R[i].side)===mkSide(now.side))since=R[i].t;else break}
+  const seg=R.map((r,i)=>{const a=pct(r.t),b=i+1<R.length?pct(R[i+1].t):Math.min(100,a+100*5/(close-open)),s=mkSide(r.side);return `<i title="${esc(r.t+" "+MK_SIDE[s]+(r.weight?" ("+r.weight+" weight)":""))}" style="left:${a.toFixed(2)}%;width:${Math.max(0,b-a).toFixed(2)}%;background:var(--${s==="calls"?"win":s==="puts"?"loss":"flat"});opacity:${s==="neither"?.35:r.weight==="half"?.55:1}"></i>`}).join("");
+  const dots=liveCases.concat(cases).filter(c=>c.date===d.date&&(c.alert||c.alerted)).map(c=>{const t=(c.alert&&c.alert.at)||c.entryTime;return toMin(t)==null?"":`<i title="${esc((c.ticker||"")+" "+(c.direction||"")+" "+t)}" style="left:${pct(t).toFixed(2)}%"></i>`}).join("");
+  const inp=(now&&now.inputs)||{},fl=inp.flow||{},side=now?mkSide(now.side):"neither";
+  const vibe=`<div class="panel"><div class="hd"><h2>The Vibe</h2><span class="sub">Calls, Puts or Neither for the market · every 5 minutes · QQQ leads, SPY is the second opinion · a label only, never part of a score</span></div>
+    ${now?`<div class="mk-top"><div><div class="mk-big mk-${side}">${MK_SIDE[side]}</div><div class="sub">${since?"since "+esc(since)+" ET":""}${now.t?" · read at "+esc(now.t):""}</div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${now.weight?`<span class="mk-wt">${esc(String(now.weight).toUpperCase())} WEIGHT</span>`:""}${inp.anchor&&inp.anchor.close!=null?`<span class="mk-wt">QQQ ${mkPx(inp.anchor.close)}</span>`:""}${inp.second&&inp.second.close!=null?`<span class="mk-wt">SPY ${mkPx(inp.second.close)}</span>`:""}${fl.net!=null?`<span class="mk-wt">NET FLOW ${mkM(fl.net)}</span>`:fl.state&&fl.state!=="ok"?`<span class="mk-wt">FLOW UNAVAILABLE</span>`:""}${inp.gammaSign?`<span class="mk-wt">${esc(String(inp.gammaSign).toUpperCase())} GAMMA</span>`:""}</div></div>
+      ${now.why?`<p class="mk-why"><b>Why:</b> ${esc(now.why)}</p>`:""}${now.flipText?`<p class="mk-why"><b>What flips it:</b> ${esc(now.flipText)}</p>`:""}`:`<p class="hint">No read yet today. The first one comes at 9:46 AM ET, once the opening 15 minutes have set the range.</p>`}
+    <div class="mk-tl">${seg}</div><div class="mk-dots" aria-label="when setups alerted">${dots}</div>
+    <div class="mk-ax"><span>9:30</span><span>${close<=780?"11:15":"12:45"}</span><span>${close<=780?"1:00 PM":"4:00 PM"}</span></div>
+    <div class="mk-key"><span><i style="background:var(--win)"></i>Calls</span><span><i style="background:var(--loss)"></i>Puts</span><span><i style="background:var(--flat);opacity:.5"></i>Neither</span><span>paler = half weight</span><span><i style="background:var(--accent);border-radius:50%"></i>your setups alerted</span></div></div>`;
+  const reads=`<div class="mk-two"><div class="panel"><div class="hd"><h2>Reads today</h2><span class="sub">${chg.length} change${chg.length===1?"":"s"} out of ${R.length} reads</span></div>
+      ${chg.length?`<ul class="mk-reads">${chg.slice().reverse().map(r=>{const s=mkSide(r.side);return `<li style="border-left-color:var(--${s==="calls"?"win":s==="puts"?"loss":"flat"})"><span class="t">${esc(r.t)}</span><b>${MK_SIDE[s]}${r.weight?", "+esc(r.weight)+" weight":""}</b><br>${esc(r.why||"")}</li>`}).join("")}</ul>`:`<p class="hint">No reads yet.</p>`}</div>
+    <div class="panel"><div class="hd"><h2>How the Vibe is worked out</h2></div><ol class="mk-rules">
+      <li><b>Nothing before 9:46 AM ET.</b> It waits for the first 15 minutes to set the opening range.</li>
+      <li><b>Calls</b> needs a 5-minute QQQ close above the opening range high and above VWAP. <b>Puts</b> is the mirror.</li>
+      <li><b>SPY is the second opinion.</b> If SPY points the other way the Vibe stays Neither. SPY sitting inside its range does not block.</li>
+      <li><b>Flow agrees or it is half weight.</b> Market-wide net premium on $50K+ prints. Flow never starts a Vibe on its own.</li>
+      <li><b>Back to Neither</b> when a break fails, when price is inside the range, and for 30 minutes before scheduled data.</li>
+      <li><b>Half weight</b> when price is more than half a daily ATR away from VWAP.</li>
+      <li><b>No quick reversals.</b> It cannot go from Calls to Puts within 30 minutes, only to Neither.</li></ol>
+      <p class="hint" style="margin:8px 0 0">A second version led by SPY is being recorded quietly for a comparison in a few weeks.</p></div></div>`;
+  const PS=d.positioning||{},syms=["SPY","QQQ","IWM","SPX"];if(!PS[mkSym]&&syms.find(s=>PS[s]))mkSym=syms.find(s=>PS[s]);
+  const P=(PS[mkSym]||{}).latest||null,g=(P&&P.gamma)||{},em=(P&&P.expectedMove7d)||{},mp=(P&&P.maxPain)||{},spot=P?+(P.spot??g.spot):NaN;
+  const rows=P?[["Call wall",g.callWall],["Expected move high",em.up,em.expiry?"to "+shortDate(em.expiry):""],["Gamma flip",g.flip],["Max pain",mp.value,mp.expiry?shortDate(mp.expiry):""],["Expected move low",em.down],["Put wall",g.putWall],["Spot",spot,"spot"]].filter(r=>r[1]!=null&&!isNaN(+r[1])).sort((a,b)=>b[1]-a[1]):[];
+  const pos=`<div class="panel"><div class="hd"><h2>Market positioning</h2><div class="chips" id="mk-sym">${syms.map(s=>`<button type="button" class="chip" data-v="${s}" aria-pressed="${s===mkSym}" ${PS[s]?"":"disabled"}>${s}</button>`).join("")}</div><span class="sub">${P?"gamma map as of "+esc((PS[mkSym]||{}).asOf||P.t||"")+" ET · refreshed about every 10 minutes":""}</span></div>
+    ${rows.length?`<div class="mk-two"><div class="mk-lad">${rows.map(r=>`<div class="${r[2]==="spot"?"spot":""}"><span>${esc(r[0])}${r[2]&&r[2]!=="spot"?`<span class="dim">${esc(r[2])}</span>`:""}</span><span class="num">${mkPx(r[1])}${r[2]!=="spot"&&spot?`<span class="dim">${fmtSigned(100*(r[1]-spot)/spot,1)}</span>`:""}</span></div>`).join("")}</div>
+      <div><p class="mk-why">${esc(g.note?mkSym+": "+g.note.replace(/(\d+\.\d{2})\d+/g,"$1"):"")}</p><p class="mk-why">${g.sign==="negative"?"Below the flip, dealers tend to add to moves, so swings are usually bigger.":g.sign==="positive"?"Above the flip, dealers tend to lean against moves, so the tape is usually calmer.":""}</p>${em.movePct!=null?`<p class="mk-why"><b>7-day expected move:</b> ±${(+em.movePct).toFixed(1)}%${em.straddle!=null?" (±$"+mkPx(em.straddle)+")":""}, from the at-the-money call plus put.</p>`:`<p class="hint">No 7-day expected move on this snapshot.</p>`}</div></div>`:`<p class="hint">No key levels recorded for this day.</p>`}</div>`;
+  const NF=d.netflow||{},F=(Array.isArray(NF[mkNF])?NF[mkNF]:[]).filter(p=>p&&p.t),last=F[F.length-1];
+  const nf=`<div class="panel"><div class="hd"><h2>Market net flow</h2><div class="chips" id="mk-nf"><button type="button" class="chip" data-v="all" aria-pressed="${mkNF==="all"}">All flow</button><button type="button" class="chip" data-v="qualified" aria-pressed="${mkNF==="qualified"}">Qualified</button></div><span class="sub">${mkNF==="all"?"every print of $50K or more":"$50K or more, at the ask or the bid, no multi-leg prints"} · cumulative · unknown side counts as zero${NF.asOf?" · to "+esc(NF.asOf)+" ET":""}</span></div>
+    ${last?`<div class="stats" style="margin:0 0 10px"><div class="stat"><div class="k">Net calls</div><div class="v ${last.call>=0?"pos":"neg"}">${mkM(last.call)}</div><div class="s">bought minus sold</div></div><div class="stat"><div class="k">Net puts</div><div class="v ${last.put>=0?"neg":"pos"}">${mkM(last.put)}</div><div class="s">bought minus sold</div></div><div class="stat"><div class="k">Net premium</div><div class="v ${last.net>=0?"pos":"neg"}">${mkM(last.net)}</div><div class="s">calls minus puts</div></div></div>
+      <div class="mk-key" style="margin:0 0 4px"><span><i style="background:#5be49b"></i>Net calls</span><span><i style="background:#ff6f61"></i>Net puts</span><span><i style="background:#b4b4bc"></i>QQQ price (right scale)</span></div>${mkFlowSVG(F,open,close)}`:`<p class="hint">No flow recorded for this day.</p>`}</div>`;
+  const FM=d.flowmap||{},rowsF=(Array.isArray(FM[mkFM])?FM[mkFM]:[]).filter(r=>r&&r.ticker&&!isNaN(+r.net)),bull=rowsF.filter(r=>r.net>0).sort((a,b)=>b.net-a.net).slice(0,14),bear=rowsF.filter(r=>r.net<0).sort((a,b)=>a.net-b.net).slice(0,14);
+  const tile=(r,c)=>`<span class="mk-tile ${c}"><b>${esc(r.ticker)}</b>${mkM(r.net)}</span>`;
+  const fm=`<div class="panel"><div class="hd"><h2>Flow map</h2><div class="chips" id="mk-fm"><button type="button" class="chip" data-v="stocks" aria-pressed="${mkFM==="stocks"}">Stocks</button><button type="button" class="chip" data-v="all" aria-pressed="${mkFM==="all"}">All</button></div><span class="sub">net premium by ticker today${FM.asOf?" · to "+esc(FM.asOf)+" ET":""}${FM.tickers?" · "+(+FM.tickers)+" tickers":""}</span></div>
+    ${rowsF.length?`<div class="mk-two"><div><div class="sub" style="margin-bottom:6px">Most bullish</div><div class="mk-tiles">${bull.map(r=>tile(r,"up")).join("")||'<span class="hint">None</span>'}</div></div><div><div class="sub" style="margin-bottom:6px">Most bearish</div><div class="mk-tiles">${bear.map(r=>tile(r,"dn")).join("")||'<span class="hint">None</span>'}</div></div></div>`:`<p class="hint">No flow map recorded for this day.</p>`}</div>`;
+  body.innerHTML=(d.sample?`<div class="ix-empty" style="padding:10px">This day is a sample replayed from saved data to show the layout. Live days start with the next session.</div>`:"")+vibe+reads+pos+nf+fm;
+}
+$("#mk-view").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.disabled)return;const p=b.parentElement.id;
+  if(p==="mk-pick")mkSel=b.dataset.d;else if(p==="mk-sym")mkSym=b.dataset.v;else if(p==="mk-nf")mkNF=b.dataset.v;else if(p==="mk-fm")mkFM=b.dataset.v;else return;
+  renderMK()});
+
 /* ---------- stats (graded results by setup, grade, side, stacked prints, time of alert; path to the peak) ----------
    Computed from the library docs already in memory. Display only. */
 let stN=20, stG="all", stInst="option";
@@ -3373,7 +3470,7 @@ $("#mig-go").onclick=async()=>{
 };
 /* ---------- boot ---------- */
 buildFilters();renderLegend();render();
-try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t==="bt"||t==="ix"||t==="sx"||t==="rp"||t==="fd"||t==="st"||t==="gs")setTab(t)}catch(e){}
+try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t==="bt"||t==="ix"||t==="sx"||t==="rp"||t==="fd"||t==="st"||t==="mk"||t==="gs")setTab(t)}catch(e){}
 (async()=>{
   const C=window.claude;
   if(!C||!C.use){loaded=true;notice("Saving isn't available here. Entries you add will last until you close the page.");render();return}
@@ -3389,6 +3486,7 @@ try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t=
   db.collection("optionsBT").onSnapshot(snap=>{const m={};snap.docs.forEach(s=>{const d=s.data();m[d.date||s.id]=d});optByDay=m;if(btOn)renderBT()},()=>{});
   db.collection("indexFlow").onSnapshot(snap=>{ixDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ix-view").hidden)renderIX()},()=>{});
   db.collection("questions").onSnapshot(snap=>{qaDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ix-view").hidden)renderQA()},()=>{});
+  db.collection("market").onSnapshot(snap=>{mkDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#mk-view").hidden)renderMK()},()=>{});
   db.collection("flowDay").onSnapshot(snap=>{fdDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#fd-view").hidden)renderFD()},()=>{});
   db.collection("reports").onSnapshot(snap=>{rpDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#rp-view").hidden)renderRP()},()=>{});
   db.collection("tradeIdeas").onSnapshot(snap=>{tiDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ti-view").hidden)renderTI()},()=>{});
