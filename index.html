@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: one column on phones (setups, then the alert feed), two columns from 900px. Single dark look, like the casebook. */
+/* Layout: setups in one column on phones, two across from 900px. Single dark look, like the casebook. */
 :root {
   --bg: #0d0e11; --panel: #16181d; --panel-2: #1c1f26; --line: #ffffff14; --fg: #e8eaee; --muted: #9aa0aa; --faint: #6b7280;
   --accent: #ffb347; --accent-a: #ff7a18; --accent-b: #ffd166; --up: #3ddc97; --down: #ff6b6b; --warn: #ffb347;
@@ -45,7 +45,7 @@ button, input { font: inherit; }
 .tile b { font: 600 18px var(--mono); }
 .tile span { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .cols { display: grid; gap: 18px; grid-template-columns: 1fr; }
-@media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+@media (min-width: 900px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .list > .empty { grid-column: 1 / -1; } }   /* the alert feed column is gone (royo 12/04): setups take the width, two across */
 h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .list { display: grid; gap: 10px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
@@ -279,7 +279,7 @@ dialog#chartDlg::backdrop { background: #000a; }
           </div></div>
         <div class="list" id="setups"></div>
       </section>
-      <section>
+      <section hidden>   <!-- royo 12/04: no alert feed on the board. Kept in the page, hidden, so it is one word to bring back. -->
         <h3>Alert feed</h3>
         <div class="panel feed" id="feed"></div>
       </section>
