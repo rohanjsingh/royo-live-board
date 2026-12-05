@@ -97,6 +97,7 @@ h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: u
 .mtile.up.s3 { background: rgba(18,196,107,.3); color: var(--fg); } .mtile.dn.s3 { background: rgba(255,77,61,.3); color: var(--fg); }
 .msub { color: var(--muted); font-size: 12px; margin: 8px 0 4px; }
 .mnote { color: var(--faint); font-size: 12px; }
+.mday { font: 600 13px var(--display); color: var(--accent-b); }
 .mini { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 8px;
   border: 1px solid var(--line); border-radius: 12px; background: #17181d; font: 500 12.5px var(--mono); }
 .mini .vibe { font-size: 17px; }
@@ -382,7 +383,10 @@ function setConn(state, text) { $("dot").className = "dot " + state; $("connText
 // Market read (royo 12/04, layout C): the Mac saves a viewer-safe summary to charts/<day>/_market.json.gz every 5 minutes
 // (keys: /liveboard/market-file-keys.md). Today only. Desktop: four cards above the setups. Phone: a pinned one-line bar and a
 // Setups / Market switch. During the session a part whose last update is over 25 minutes old is left out, so nothing stale reads as current.
-let market = null, marketTimer = null, mkSym = "QQQ", mkFm = "stocks", mkTab = "setups", mkHov = null, mkGeo = null;
+// The section follows the session being shown (royo 12/04). A past or closed day shows as it stands, with its date and as-of times.
+// When Today has no file yet, the last session's read shows instead, labelled with its date.
+const markets = {}, mkTried = {};
+let marketTimer = null, mkSym = "QQQ", mkFm = "stocks", mkTab = "setups", mkHov = null, mkGeo = null;
 const etMin = () => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).split(":"); return (+p[0] % 24) * 60 + +p[1]; };
 const hmMin = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
 const escH = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -390,8 +394,8 @@ const px2 = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2,
 function netM(v) { v = Number(v); if (!isFinite(v)) return "–"; const a = Math.abs(v); return (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + (a >= 1000 ? (a / 1000).toFixed(2) + "B" : a.toFixed(a >= 100 ? 0 : 1) + "M"); }
 const mkSide = (v) => ({ calls: "Calls", puts: "Puts" }[String(v && v.side).toLowerCase()] || "Neither");
 function mkParts() {
-  const d = market && market.day === today && viewDay === today ? market : null; if (!d) return null;
-  const now = etMin(), closeAt = hmMin(d.sessionClose), close = closeAt == null ? 960 : closeAt, ended = d.closed === true || now >= close || now < 570;
+  const d = markets[viewDay] || (viewDay === today && lastDay ? markets[lastDay] : null); if (!d) return null;
+  const now = etMin(), closeAt = hmMin(d.sessionClose), close = closeAt == null ? 960 : closeAt, ended = d.day !== today || d.closed === true || now >= close || now < 570;
   const flowEnd = hmMin(d.flowEnds), fEnd = flowEnd == null ? close : flowEnd;
   const live = (t) => { const at = hmMin(t); return at != null && (ended || now - at <= 25); };
   const flowLive = (t) => { const at = hmMin(t); return at != null && (ended || at >= fEnd - 6 || now - at <= 25); };   // the flow pull stops before the close
@@ -478,10 +482,11 @@ function drawMarket() {
   }
   if (!cards.length) { box.hidden = mini.hidden = tabs.hidden = true; box.innerHTML = ""; board.classList.remove("mk-on"); mkGeo = null; return; }
   let html = ""; for (let i = 0; i < cards.length; i += 2) html += cards[i + 1] ? `<div class="g2">${cards[i]}${cards[i + 1]}</div>` : cards[i];
-  box.innerHTML = html + `<div class="mnote">${m.d.note ? escH(m.d.note) + " " : "A read of the market, not a signal. "}Not financial advice.</div>`;
+  const past = m.d.day !== today, shut = past || m.d.closed === true;
+  box.innerHTML = (shut ? `<div class="mday">Market read for ${past ? escH(fmtDay(m.d.day)) : "today"} · session closed${m.d.replayed || m.d.sample ? " · replayed from saved data" : ""}</div>` : "") + html + `<div class="mnote">${m.d.note ? escH(m.d.note) + " " : "A read of the market, not a signal. "}Not financial advice.</div>`;
   mkCursor();
   const q = m.d.levels && m.d.levels.QQQ, last = m.nf.length ? m.nf[m.nf.length - 1] : null, lastNet = last ? (last.netM != null && isFinite(+last.netM) ? +last.netM : +last.callM - +last.putM) : null;
-  mini.innerHTML = `<span class="mlbl">Vibe</span>` + (m.vibe ? `<span class="vibe ${mkSide(m.vibe).toLowerCase()}">${mkSide(m.vibe)}</span>` + (m.vibe.weight && mkSide(m.vibe) !== "Neither" ? `<span class="wt">${String(m.vibe.weight).toLowerCase() === "half" ? "HALF" : "FULL"}</span>` : "") : `<span class="at">no current read</span>`)
+  mini.innerHTML = `<span class="mlbl">Vibe</span>` + (past ? `<span class="at">${escH(fmtMD(m.d.day))}</span>` : "") + (m.vibe ? `<span class="vibe ${mkSide(m.vibe).toLowerCase()}">${mkSide(m.vibe)}</span>` + (m.vibe.weight && mkSide(m.vibe) !== "Neither" ? `<span class="wt">${String(m.vibe.weight).toLowerCase() === "half" ? "HALF" : "FULL"}</span>` : "") : `<span class="at">no current read</span>`)
     + (q && q.spot != null && isFinite(+q.spot) ? `<span>QQQ ${px2(q.spot)}</span>` : "") + (lastNet != null ? `<span class="${lastNet >= 0 ? "mkup" : "mkdn"}">Flow ${netM(lastNet)}</span>` : "");
   tabs.innerHTML = `<button type="button" data-mkpt="setups" aria-pressed="${mkTab === "setups"}">Setups<span class="badge">${setups.size}</span></button><button type="button" data-mkpt="market" aria-pressed="${mkTab === "market"}">Market</button>`;
   box.hidden = mini.hidden = tabs.hidden = false; board.classList.add("mk-on"); board.dataset.pt = mkTab;
@@ -498,15 +503,24 @@ function mkPoint(e) {
 }
 document.addEventListener("pointermove", mkPoint); document.addEventListener("pointerdown", mkPoint);
 document.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && e.target.closest && e.target.closest("#mkChart") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#mkChart"))) { mkHov = null; mkCursor(); } });
+async function fetchMarket(day) {
+  const path = `${day}/_market.json.gz`; let blob = null;
+  if (day === today) {   // changes every 5 minutes: fetch past any cached copy
+    const sig = await client.storage.from("charts").createSignedUrl(path, 120);
+    if (!sig.error) { const res = await fetch(sig.data.signedUrl, { cache: "no-store" }); if (res.ok) blob = await res.blob(); }
+  } else { const r = await client.storage.from("charts").download(path); if (!r.error) blob = r.data; }
+  if (!blob) return null;
+  const d = JSON.parse(await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  return d && d.day === day ? d : null;
+}
 async function loadMarket() {
-  if (viewDay === today && client && typeof DecompressionStream === "function") {
-    try {
-      const sig = await client.storage.from("charts").createSignedUrl(`${today}/_market.json.gz`, 120);
-      if (!sig.error) {
-        const res = await fetch(sig.data.signedUrl, { cache: "no-store" });
-        if (res.ok) market = JSON.parse(await new Response((await res.blob()).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-      }
-    } catch (_) {}   // not saved yet, or offline: keep the last copy; the freshness check hides it when it ages
+  if (client && typeof DecompressionStream === "function") {
+    const want = [viewDay]; if (viewDay === today && lastDay) want.push(lastDay);
+    for (const day of want) {
+      if (day !== today && (markets[day] || Date.now() - (mkTried[day] || 0) < 5 * 60 * 1000)) continue;   // a past day's file doesn't change; a missing one is tried again after 5 minutes
+      mkTried[day] = Date.now();
+      try { const d = await fetchMarket(day); if (d) markets[day] = d; } catch (_) {}   // not saved yet, or offline: keep what we have
+    }
   }
   drawMarket();
 }
@@ -614,7 +628,7 @@ async function findSessions() {
 }
 
 async function load(day = viewDay) {
-  viewDay = day;
+  viewDay = day; loadMarket();
   const [s, a] = await Promise.all([
     client.from("setups").select("*").eq("day", day),
     client.from("alerts").select("*").eq("day", day).order("at", { ascending: false }).limit(200),
