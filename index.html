@@ -63,25 +63,53 @@ h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: u
 .watchtag { font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
   border: 1px dashed var(--line); border-radius: 999px; padding: 2px 8px; }
 .gradenote { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
-.mkt { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 12px; margin-bottom: 14px; min-width: 0; }
-.mkt h3 { margin: 0; }
-.mkt .mhead { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.mkt .at { color: var(--faint); font: 500 12px var(--mono); }
-.mkt .vibe { font: 800 24px var(--display); letter-spacing: .01em; }
-.mkt .vibe.calls { color: var(--up); } .mkt .vibe.puts { color: var(--down); } .mkt .vibe.neither { color: var(--muted); }
-.mkt .wt { font: 600 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
-.mkt p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
-.mkt p span { color: var(--faint); font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
-.mkt .lv { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-.mkt .lvbox { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; min-width: 0; align-content: start; }
-.mkt .nums { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
-.mkt .lvbox b { font: 700 15px var(--mono); }
-.mkt .fm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.mkt .fm .lbl { color: var(--faint); font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; flex: 0 0 62px; }
-.mkt .chip { font: 600 13px var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; white-space: nowrap; }
-.mkt .chip small { font-weight: 500; font-size: 12px; margin-left: 6px; }
-.mkt .chip.up small { color: var(--up); } .mkt .chip.dn small { color: var(--down); }
-.mkt .mnote { color: var(--faint); font-size: 12px; }
+.mkt { display: grid; gap: 10px; margin-bottom: 14px; min-width: 0; }
+.mkt .g2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; }
+.mcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+.mcard .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.mlbl { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mkt .at, .mini .at { color: var(--faint); font: 500 12px var(--mono); }
+.vrow { display: flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; margin-top: 4px; }
+.vibe { font: 800 26px/1 var(--display); }
+.vibe.calls, .mkup { color: var(--up); } .vibe.puts, .mkdn { color: var(--down); } .vibe.neither { color: var(--muted); }
+.wt { font: 600 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.mcard p { margin: 8px 0 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.mcard p b { color: var(--muted); font-weight: 600; }
+.mseg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.mseg button { border: 0; background: transparent; color: var(--muted); font: 600 12px var(--mono); padding: 5px 11px; cursor: pointer; }
+.mseg button[aria-pressed="true"] { background: var(--line); color: var(--fg); }
+.mseg button:disabled { opacity: .4; cursor: default; }
+.lad { display: grid; gap: 2px; }
+.lad div { display: grid; grid-template-columns: 1fr auto 52px; gap: 10px; font-size: 13px; padding: 3px 7px; border-radius: 6px; }
+.lad div span + span { font-family: var(--mono); }
+.lad .pc { color: var(--faint); font-size: 11.5px; text-align: right; }
+.lad .spot { background: var(--line); font-weight: 700; color: var(--accent); }
+.mbig { font: 600 20px var(--mono); }
+.fchart { margin-top: 8px; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.fchart svg { display: block; width: 100%; height: auto; }
+.mtip { font: 500 12px var(--mono); display: flex; gap: 4px 12px; flex-wrap: wrap; margin-top: 4px; min-height: 18px; }
+.mtiles { display: flex; flex-wrap: wrap; gap: 5px; }
+.mtile { border-radius: 7px; padding: 5px 9px; font: 500 12px var(--mono); border: 1px solid transparent; white-space: nowrap; }
+.mtile b { font-weight: 700; margin-right: 5px; }
+.mtile.up { background: #12c46b; color: #03170c; } .mtile.dn { background: #ff4d3d; color: #1f0502; }
+.mtile.up.s2 { background: rgba(18,196,107,.62); } .mtile.dn.s2 { background: rgba(255,77,61,.62); }
+.mtile.up.s3 { background: rgba(18,196,107,.3); color: var(--fg); } .mtile.dn.s3 { background: rgba(255,77,61,.3); color: var(--fg); }
+.msub { color: var(--muted); font-size: 12px; margin: 8px 0 4px; }
+.mnote { color: var(--faint); font-size: 12px; }
+.mini { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 8px;
+  border: 1px solid var(--line); border-radius: 12px; background: #17181d; font: 500 12.5px var(--mono); }
+.mini .vibe { font-size: 17px; }
+.ptabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.ptabs button { border: 0; background: transparent; border-radius: 999px; padding: 8px; font: 700 14px var(--display); color: var(--muted); cursor: pointer; }
+.ptabs button[aria-pressed="true"] { background: linear-gradient(100deg, var(--accent-a), var(--accent) 45%, var(--accent-b)); color: #1a1206; }
+.ptabs .badge { display: inline-block; background: #1a1206; color: var(--accent-b); border-radius: 999px; font: 700 11px var(--mono); padding: 0 7px; margin-left: 6px; }
+.ptabs button[aria-pressed="false"] .badge { background: var(--accent); color: #1a1206; }
+@media (min-width: 701px) { .mini, .ptabs { display: none; } }
+@media (max-width: 700px) {
+  .mkt .g2 { grid-template-columns: minmax(0, 1fr); }
+  #board.mk-on[data-pt="setups"] #mkt { display: none; }
+  #board.mk-on[data-pt="market"] #tiles, #board.mk-on[data-pt="market"] .cols { display: none; }
+}
 .pill.open { color: var(--accent-b); border-color: #ffd16655; }
 .pill.trimmed { color: var(--up); border-color: #3ddc9755; }
 .pill.closed { color: var(--muted); }
@@ -235,6 +263,8 @@ dialog#chartDlg::backdrop { background: #000a; }
       <select class="pick" id="pick" hidden></select>
       <span class="viewnote" id="viewNote"></span>
     </div>
+    <div class="mini" id="mkMini" aria-label="Market read, short" hidden></div>
+    <div class="ptabs" id="mkTabs" role="group" aria-label="Show setups or the market read" hidden></div>
     <section class="mkt" id="mkt" aria-label="Market read" hidden></section>
     <div class="tiles" id="tiles"></div>
     <div class="cols" style="margin-top:18px">
@@ -348,60 +378,125 @@ function prem(v) { return v == null || v === "" ? "–" : Number(v).toFixed(2); 
 function num(v) { return v == null || v === "" ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
 function setConn(state, text) { $("dot").className = "dot " + state; $("connText").textContent = text; }
 
-// Market strip (royo 12/04): the Mac saves a viewer-safe summary to charts/<day>/_market.json.gz every 5 minutes.
-// Today only. A part whose last update is over 25 minutes old during the session is left out, so nothing stale reads as current.
-let market = null, marketTimer = null;
+// Market read (royo 12/04, layout C): the Mac saves a viewer-safe summary to charts/<day>/_market.json.gz every 5 minutes
+// (keys: /liveboard/market-file-keys.md). Today only. Desktop: four cards above the setups. Phone: a pinned one-line bar and a
+// Setups / Market switch. During the session a part whose last update is over 25 minutes old is left out, so nothing stale reads as current.
+let market = null, marketTimer = null, mkSym = "QQQ", mkFm = "stocks", mkTab = "setups", mkHov = null, mkGeo = null;
 const etMin = () => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).split(":"); return (+p[0] % 24) * 60 + +p[1]; };
 const hmMin = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
-function freshAt(t) { const now = etMin(), at = hmMin(t); if (at == null) return false; return now < 570 || now >= 960 || now - at <= 25; }
+const escH = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const px2 = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function netM(v) { v = Number(v); if (!isFinite(v)) return "–"; const a = Math.abs(v); return (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + (a >= 1000 ? (a / 1000).toFixed(2) + "B" : a.toFixed(a >= 100 ? 0 : 1) + "M"); }
-function drawMarket() {
-  const box = $("mkt"); if (!box) return;
-  const d = market && market.day === today && viewDay === today ? market : null;
-  box.replaceChildren();
-  if (!d) { box.hidden = true; return; }
-  const v = d.vibe && freshAt(d.vibe.asOf) && d.vibe.side ? d.vibe : null;
-  if (v) {
-    const side = { calls: "Calls", puts: "Puts", neither: "Neither" }[String(v.side).toLowerCase()] || "Neither";
-    const h = el("div", "mhead"); h.append(el("h3", null, "The Vibe"), el("span", "vibe " + side.toLowerCase(), side));
-    if (v.weight && side !== "Neither") h.append(el("span", "wt", (String(v.weight).toLowerCase() === "half" ? "Half" : "Full") + " weight"));
-    h.append(el("span", "at", (v.since ? "since " + v.since + " · " : "") + "as of " + v.asOf + " ET"));
-    box.append(h);
-    if (v.why) { const p = el("p"); p.append(el("span", null, "Why"), document.createTextNode(v.why)); box.append(p); }
-    if (v.flips) { const p = el("p"); p.append(el("span", null, "Flips it"), document.createTextNode(v.flips)); box.append(p); }
-  }
-  const lv = el("div", "lv");
-  for (const sym of ["QQQ", "SPY", "IWM"]) {
-    const L = d.levels && d.levels[sym]; if (!L || L.spot == null) continue;
-    const b = el("div", "lvbox"), h = el("div", "mhead"); h.append(el("b", null, sym), el("span", "at", L.asOf ? "as of " + L.asOf + " ET" : "")); b.append(h);
-    const g = el("div", "nums"), put = (k, val) => { if (val == null || val === "") return; const c = el("div"); c.append(el("span", null, k), document.createTextNode(val)); g.append(c); };
-    put("Price", num(L.spot)); put("Gamma flip", L.gammaFlip == null ? null : num(L.gammaFlip)); put("Call wall", L.callWall == null ? null : num(L.callWall)); put("Put wall", L.putWall == null ? null : num(L.putWall));
-    const em = L.expectedMove;
-    if (em && typeof em === "object") {
-      const usd = [em.usd, em.abs, em.moveAbs, em.dollars, em.straddle].find((x) => x != null && isFinite(+x)), pct = [em.pct, em.movePct, em.percent].find((x) => x != null && isFinite(+x));
-      put("Expected move", usd != null || pct != null ? "±" + (usd != null ? "$" + num(usd) : "") + (pct != null ? (usd != null ? " (" : "") + (+pct).toFixed(1) + "%" + (usd != null ? ")" : "") : "") : null);
-    }
-    b.append(g); lv.append(b);
-  }
-  if (lv.children.length) { box.append(el("h3", null, "Key levels today"), lv); }
-  const fm = d.flowmap && (freshAt(d.flowmap.asOf) || hmMin(d.flowmap.asOf) >= 925) ? d.flowmap : null;   // the flow pull ends at 15:30 ET, so a 15:25+ map is the day's last one
-  if (fm) {
-    const rowOf = (label, list, cls) => {
-      const rows = (Array.isArray(list) ? list : []).filter((x) => x && x.ticker && isFinite(+x.netM)).slice(0, 8); if (!rows.length) return null;
-      const r = el("div", "fm"); r.append(el("span", "lbl", label));
-      for (const x of rows) { const c = el("span", "chip " + cls, String(x.ticker)); c.append(el("small", null, netM(x.netM))); r.append(c); }
-      return r;
-    };
-    const up = rowOf("Bullish", fm.bullish, "up"), dn = rowOf("Bearish", fm.bearish, "dn");
-    if (up || dn) {
-      const h = el("div", "mhead"); h.append(el("h3", null, "Flow map"), el("span", "at", "net options premium by ticker · as of " + fm.asOf + " ET")); box.append(h);
-      if (up) box.append(up); if (dn) box.append(dn);
-    }
-  }
-  if (!box.children.length) { box.hidden = true; return; }
-  box.append(el("div", "mnote", (d.note ? String(d.note) + " " : "A read of the market, not a signal. ") + "Prices about 15 minutes delayed. Not financial advice."));
-  box.hidden = false;
+const mkSide = (v) => ({ calls: "Calls", puts: "Puts" }[String(v && v.side).toLowerCase()] || "Neither");
+function mkParts() {
+  const d = market && market.day === today && viewDay === today ? market : null; if (!d) return null;
+  const now = etMin(), closeAt = hmMin(d.sessionClose), close = closeAt == null ? 960 : closeAt, ended = d.closed === true || now >= close || now < 570;
+  const flowEnd = hmMin(d.flowEnds), fEnd = flowEnd == null ? close : flowEnd;
+  const live = (t) => { const at = hmMin(t); return at != null && (ended || now - at <= 25); };
+  const flowLive = (t) => { const at = hmMin(t); return at != null && (ended || at >= fEnd - 6 || now - at <= 25); };   // the flow pull stops before the close
+  const num2 = (x) => x != null && x !== "" && isFinite(+x);
+  return {
+    d,
+    vibe: d.vibe && d.vibe.side && live(d.vibe.asOf) ? d.vibe : null,
+    nf: d.netflow && flowLive(d.netflow.asOf) && Array.isArray(d.netflow.series) ? d.netflow.series.filter((q) => q && hmMin(q.t) != null && num2(q.callM) && num2(q.putM)) : [],
+    fmap: d.flowmap && flowLive(d.flowmap.asOf) ? d.flowmap : null,
+    syms: ["QQQ", "SPY", "IWM"].filter((k) => d.levels && d.levels[k] && num2(d.levels[k].spot)),
+  };
 }
+function mkVibeCard(v) {
+  const side = mkSide(v);
+  return `<div class="mcard"><div class="mlbl">The Vibe</div><div class="vrow"><span class="vibe ${side.toLowerCase()}">${side}</span>`
+    + (v.weight && side !== "Neither" ? `<span class="wt">${String(v.weight).toLowerCase() === "half" ? "HALF" : "FULL"} WEIGHT</span>` : "")
+    + `<span class="at">${v.since ? "since " + escH(v.since) + " ET · " : ""}as of ${escH(v.asOf)} ET</span></div>`
+    + (v.why ? `<p><b>Why:</b> ${escH(v.why)}</p>` : "") + (v.flips ? `<p><b>What flips it:</b> ${escH(v.flips)}</p>` : "") + `</div>`;
+}
+function mkLevelsCard(d, syms) {
+  if (!syms.includes(mkSym)) mkSym = syms[0];
+  const L = d.levels[mkSym], spot = +L.spot, rows = [], em = L.expectedMove && isFinite(+L.expectedMove.moveAbs) && +L.expectedMove.moveAbs > 0 ? L.expectedMove : null;
+  const add = (n, v, isSpot) => { if (v != null && v !== "" && isFinite(+v)) rows.push([n, +v, isSpot]); };
+  add("Call wall", L.callWall); add("Price", spot, true); add("Gamma flip", L.gammaFlip); add("Put wall", L.putWall); add("Max pain", L.maxPain);
+  if (em) { add("Expected move high", spot + +em.moveAbs); add("Expected move low", spot - +em.moveAbs); }
+  rows.sort((a, b) => b[1] - a[1] || (a[2] ? -1 : 1));
+  const sign = String(L.gammaSign || "").toLowerCase();
+  return `<div class="mcard"><div class="hd"><span class="mlbl">Daily levels</span><span class="mseg">`
+    + ["QQQ", "SPY", "IWM"].map((k) => `<button type="button" data-mksym="${k}" aria-pressed="${k === mkSym}"${syms.includes(k) ? "" : " disabled"}>${k}</button>`).join("") + `</span></div><div class="lad">`
+    + rows.map(([n, v, isSpot]) => { const pc = (v - spot) / spot * 100; return `<div${isSpot ? ' class="spot"' : ""}><span>${n}</span><span>${px2(v)}</span><span class="pc">${isSpot ? "" : (pc >= 0 ? "+" : "−") + Math.abs(pc).toFixed(1) + "%"}</span></div>`; }).join("")
+    + `</div><p class="at">${L.asOf ? "Gamma map as of " + escH(L.asOf) + " ET" : ""}${em && em.expiry ? " · expected move to " + escH(fmtMD(em.expiry)) : ""}`
+    + (sign === "negative" ? " · negative gamma, swings tend to run bigger" : sign === "positive" ? " · positive gamma, moves tend to be calmer" : "") + `</p></div>`;
+}
+function mkFlowCard(nf) {
+  const n = nf.length, W = 600, H = 170, P = 8;
+  const mx = Math.max(1, ...nf.map((q) => Math.max(Math.abs(+q.callM), Math.abs(+q.putM))));
+  const qs = nf.map((q) => +q.qqq).filter((x) => isFinite(x) && x > 0), q0 = Math.min(...qs), q1 = Math.max(...qs);
+  const X = (i) => P + (W - 2 * P) * i / (n - 1), Y = (v) => P + (H - 2 * P) * (1 - (+v + mx) / (2 * mx)), YQ = (v) => P + (H - 2 * P) * (1 - (q1 > q0 ? (+v - q0) / (q1 - q0) : .5));
+  const line = (get, y, color, w) => { const pts = nf.map((q, i) => [i, get(q)]).filter((a) => isFinite(a[1]) && (y !== YQ || a[1] > 0)); return pts.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" points="${pts.map((a) => X(a[0]).toFixed(1) + "," + y(a[1]).toFixed(1)).join(" ")}"/>` : ""; };
+  const gC = (q) => +q.callM, gP = (q) => +q.putM, gQ = (q) => +q.qqq;
+  mkGeo = { nf, X, Y, YQ, W, P, hasQ: qs.length > 1 };
+  return `<div class="mcard"><div class="hd"><span class="mlbl">Market net flow</span><span class="at">drag across the chart</span></div>`
+    + `<div class="vrow"><span class="mbig" id="mkNet"></span><span class="at" id="mkNetAt"></span></div>`
+    + `<div class="fchart" id="mkChart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running net call and net put premium today, with the QQQ price">`
+    + `<line x1="${P}" x2="${W - P}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 4"/>`
+    + (mkGeo.hasQ ? line(gQ, YQ, "#9aa0aa", 1.5) : "") + line(gC, Y, "#12c46b", 2) + line(gP, Y, "#ff4d3d", 2)
+    + `<line id="mkCur" y1="${P}" y2="${H - P}" stroke="rgba(255,255,255,.35)"/><circle id="mkDq" r="4" fill="#9aa0aa" stroke="#0d0e11" stroke-width="2"/>`
+    + `<circle id="mkDc" r="5" fill="#12c46b" stroke="#0d0e11" stroke-width="2"/><circle id="mkDp" r="5" fill="#ff4d3d" stroke="#0d0e11" stroke-width="2"/></svg></div>`
+    + `<div class="mtip" id="mkTip"></div><p class="at">Running totals since the open: calls bought minus sold, and puts bought minus sold. A rising put line is bearish.</p></div>`;
+}
+function mkCursor() {   // move the dots and the readout without redrawing the chart, so a drag stays smooth
+  const g = mkGeo; if (!g || !$("mkCur")) return;
+  const i = mkHov != null && mkHov < g.nf.length ? mkHov : g.nf.length - 1, q = g.nf[i], x = g.X(i).toFixed(1);
+  const net = q.netM != null && isFinite(+q.netM) ? +q.netM : +q.callM - +q.putM;
+  $("mkCur").setAttribute("x1", x); $("mkCur").setAttribute("x2", x);
+  $("mkDc").setAttribute("cx", x); $("mkDc").setAttribute("cy", g.Y(q.callM).toFixed(1));
+  $("mkDp").setAttribute("cx", x); $("mkDp").setAttribute("cy", g.Y(q.putM).toFixed(1));
+  const okQ = g.hasQ && isFinite(+q.qqq) && +q.qqq > 0; $("mkDq").style.display = okQ ? "" : "none";
+  if (okQ) { $("mkDq").setAttribute("cx", x); $("mkDq").setAttribute("cy", g.YQ(q.qqq).toFixed(1)); }
+  $("mkNet").textContent = netM(net); $("mkNet").className = "mbig " + (net >= 0 ? "mkup" : "mkdn");
+  $("mkNetAt").textContent = "net premium at " + q.t + " ET";
+  $("mkTip").innerHTML = `<span style="color:#12c46b">Net calls ${netM(q.callM)}</span><span style="color:#ff4d3d">Net puts ${netM(q.putM)}</span>` + (okQ ? `<span class="at">QQQ ${px2(q.qqq)}</span>` : "");
+}
+function mkMapCard(f) {
+  const both = f.stocks && f.all, src = both ? f[mkFm] || f.all : f.all || f;
+  const tiles = (list, cls) => {
+    const rows = (Array.isArray(list) ? list : []).filter((x) => x && x.ticker && isFinite(+x.netM) && +x.netM !== 0).slice(0, 15); if (!rows.length) return `<span class="at">None</span>`;
+    const top = Math.max(...rows.map((x) => Math.abs(+x.netM)));
+    return rows.map((x) => { const r = Math.abs(+x.netM) / top; return `<span class="mtile ${cls}${r > .45 ? "" : r > .15 ? " s2" : " s3"}"><b>${escH(x.ticker)}</b>${netM(x.netM)}</span>`; }).join("");
+  };
+  return `<div class="mcard"><div class="hd"><span class="mlbl">Flow map</span>`
+    + (both ? `<span class="mseg"><button type="button" data-mkfm="stocks" aria-pressed="${mkFm === "stocks"}">Stocks</button><button type="button" data-mkfm="all" aria-pressed="${mkFm === "all"}">All</button></span>` : "") + `</div>`
+    + `<div class="msub" style="margin-top:0">Most bullish</div><div class="mtiles">${tiles(src.bullish, "up")}</div><div class="msub">Most bearish</div><div class="mtiles">${tiles(src.bearish, "dn")}</div>`
+    + `<p class="at">Net options premium by ticker today${f.asOf ? " · as of " + escH(f.asOf) + " ET" : ""}</p></div>`;
+}
+function drawMarket() {
+  const box = $("mkt"), mini = $("mkMini"), tabs = $("mkTabs"), board = $("board"); if (!box || !mini || !tabs) return;
+  const m = mkParts(), cards = [];
+  if (m) {
+    if (m.vibe) cards.push(mkVibeCard(m.vibe));
+    if (m.syms.length) cards.push(mkLevelsCard(m.d, m.syms));
+    if (m.nf.length > 1) cards.push(mkFlowCard(m.nf)); else mkGeo = null;
+    if (m.fmap) cards.push(mkMapCard(m.fmap));
+  }
+  if (!cards.length) { box.hidden = mini.hidden = tabs.hidden = true; box.innerHTML = ""; board.classList.remove("mk-on"); mkGeo = null; return; }
+  let html = ""; for (let i = 0; i < cards.length; i += 2) html += cards[i + 1] ? `<div class="g2">${cards[i]}${cards[i + 1]}</div>` : cards[i];
+  box.innerHTML = html + `<div class="mnote">${m.d.note ? escH(m.d.note) + " " : "A read of the market, not a signal. "}Not financial advice.</div>`;
+  mkCursor();
+  const q = m.d.levels && m.d.levels.QQQ, last = m.nf.length ? m.nf[m.nf.length - 1] : null, lastNet = last ? (last.netM != null && isFinite(+last.netM) ? +last.netM : +last.callM - +last.putM) : null;
+  mini.innerHTML = `<span class="mlbl">Vibe</span>` + (m.vibe ? `<span class="vibe ${mkSide(m.vibe).toLowerCase()}">${mkSide(m.vibe)}</span>` + (m.vibe.weight && mkSide(m.vibe) !== "Neither" ? `<span class="wt">${String(m.vibe.weight).toLowerCase() === "half" ? "HALF" : "FULL"}</span>` : "") : `<span class="at">no current read</span>`)
+    + (q && q.spot != null && isFinite(+q.spot) ? `<span>QQQ ${px2(q.spot)}</span>` : "") + (lastNet != null ? `<span class="${lastNet >= 0 ? "mkup" : "mkdn"}">Flow ${netM(lastNet)}</span>` : "");
+  tabs.innerHTML = `<button type="button" data-mkpt="setups" aria-pressed="${mkTab === "setups"}">Setups<span class="badge">${setups.size}</span></button><button type="button" data-mkpt="market" aria-pressed="${mkTab === "market"}">Market</button>`;
+  box.hidden = mini.hidden = tabs.hidden = false; board.classList.add("mk-on"); board.dataset.pt = mkTab;
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-mksym],[data-mkfm],[data-mkpt]"); if (!t) return;
+  if (t.dataset.mksym) mkSym = t.dataset.mksym; else if (t.dataset.mkfm) mkFm = t.dataset.mkfm; else { mkTab = t.dataset.mkpt; window.scrollTo(0, 0); }
+  drawMarket();
+});
+function mkPoint(e) {
+  const c = e.target.closest && e.target.closest("#mkChart"), g = mkGeo; if (!c || !g) return;
+  const r = c.getBoundingClientRect(), i = Math.max(0, Math.min(g.nf.length - 1, Math.round(((e.clientX - r.left) / r.width * g.W - g.P) / (g.W - 2 * g.P) * (g.nf.length - 1))));
+  if (mkHov !== i) { mkHov = i; mkCursor(); }
+}
+document.addEventListener("pointermove", mkPoint); document.addEventListener("pointerdown", mkPoint);
+document.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && e.target.closest && e.target.closest("#mkChart") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#mkChart"))) { mkHov = null; mkCursor(); } });
 async function loadMarket() {
   if (viewDay === today && client && typeof DecompressionStream === "function") {
     try {
