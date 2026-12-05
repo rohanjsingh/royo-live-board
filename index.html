@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="fx-pulse fx-glass fx-s-brand fx-s-h3 fx-s-tk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -201,6 +201,25 @@ dialog#chartDlg::backdrop { background: #000a; }
 .result .livetag { color: var(--up); font: 600 12px var(--mono); letter-spacing: 0; text-transform: none; margin-left: 0; }
 .gexnote { color: var(--faint); font-size: 12px; }
 @media (max-width: 600px) { #chartBox { height: 280px; } dialog#chartDlg { width: calc(100vw - 16px); max-height: calc(100dvh - 48px); border-radius: 14px; } .dlg { max-height: calc(100dvh - 50px); } }
+/* ---- Pulse + title shimmer (royo 12/05). Display only: no text, font or data change. Switches: classes on <html>. ---- */
+body::before, body::after { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none; filter: blur(60px); opacity: 0; }
+body::before { background: radial-gradient(42% 38% at 22% 20%, #ffd25e, transparent 72%), radial-gradient(48% 40% at 80% 88%, #ffa53d, transparent 72%); }
+body::after { background: radial-gradient(42% 38% at 78% 18%, #ff6a3d, transparent 72%), radial-gradient(48% 40% at 20% 86%, #d8452a, transparent 72%); }
+html.fx-pulse body::before { animation: lbPulseA 20s ease-in-out infinite; }
+html.fx-pulse body::after { animation: lbPulseB 20s ease-in-out infinite; }
+@keyframes lbPulseA { 0%, 100% { opacity: .42; } 25% { opacity: .06; } 50% { opacity: .4; } 75% { opacity: .06; } }
+@keyframes lbPulseB { 0%, 100% { opacity: .06; } 25% { opacity: .4; } 50% { opacity: .06; } 75% { opacity: .42; } }
+html.fx-glass .panel, html.fx-glass .card, html.fx-glass .tile, html.fx-glass .mcard {
+  background: color-mix(in srgb, var(--panel) 68%, transparent); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+html.fx-s-brand .brand, html.fx-s-h3 h3, html.fx-s-tk .tk {
+  background-image: linear-gradient(100deg, #ffa53d 0 38%, #ffd25e 45%, #ffa53d 50%, #ff6a3d 55%, #ffa53d 62% 100%); background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: lbGlint 4.5s ease-in-out infinite; }
+html.fx-s-h3 h3 { width: fit-content; max-width: 100%; }
+@keyframes lbGlint { 0%, 20% { background-position: 110% 0; } 80%, 100% { background-position: -10% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html.fx-pulse body::before { animation: none; opacity: .3; } html.fx-pulse body::after { animation: none; opacity: .18; }
+  html.fx-s-brand .brand, html.fx-s-h3 h3, html.fx-s-tk .tk { animation: none; background-position: 50% 0; }
+}
 </style>
 </head>
 <body>
