@@ -63,6 +63,7 @@ h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: u
 .watchtag { font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
   border: 1px dashed var(--line); border-radius: 999px; padding: 2px 8px; }
 .gradenote { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.natag { font: 600 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--warn); border: 1px solid #ffb34766; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .mkt { display: grid; gap: 10px; margin-bottom: 14px; min-width: 0; }
 .mkt .g2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; }
 .mcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
@@ -510,6 +511,8 @@ async function loadMarket() {
   drawMarket();
 }
 
+// royo 12/04: days the scanner was offline are rebuilt from history afterwards. Those rows carry a warning starting "Not alerted:".
+const notAlerted = (r) => (r.warnings || []).some((w) => /^Not alerted:/i.test(String(w)));
 function render() {
   drawMarket();
   const when = (r) => String(r.trigger_time || r.first_seen || "");   // the time the setup came out
@@ -531,6 +534,7 @@ function render() {
     const top = el("div", "top");
     top.append(el("span", "grade g-" + (r.grade === "A+" ? "Aplus" : r.grade), r.grade), el("span", "tk", r.ticker),
       el("span", "dir " + r.direction, r.direction === "long" ? "▲ long" : "▼ short"), el("span", "setup", r.setup + " · " + (r.trigger_time || "")));
+    if (notAlerted(r)) { const t = el("span", "natag", "Not alerted live"); t.title = "Rebuilt from history after the session. The scanner was offline, so no alert was sent."; top.append(t); }
     if (r.grade !== "A+" && r.grade !== "A") top.append(el("span", "watchtag", "Watch only"));   // royo 11/06: B (and a re-scored C) are not trades
     const done = FINAL.has(r.live_status);
     top.append(el("span", "pill " + (r.live_status || ""), done ? r.live_status : (r.live_status || r.status || "found")));
@@ -561,7 +565,7 @@ function render() {
     if (done && r.status) { const res = el("div", "result"); res.append(el("span", null, "Result"), document.createTextNode(r.status)); card.append(res); }
     { const b = el("button", "btn chartbtn", viewDay === today ? "Live chart" : "Chart"); b.type = "button"; b.addEventListener("click", () => openChart(r)); card.append(b); }
     if (r.trigger_summary) card.append(el("div", "why", r.trigger_summary));
-    for (const w of r.warnings || []) card.append(el("div", "warn", "! " + w));
+    for (const w of r.warnings || []) if (!/^Not alerted:/i.test(String(w))) card.append(el("div", "warn", "! " + w));   // the tag above says it
     box.append(card);
   }
   const t = $("tiles"); t.replaceChildren();
@@ -576,7 +580,7 @@ function render() {
   }
   const feed = $("feed"); feed.replaceChildren();
   const items = [...alerts.values()].sort((a, b) => String(b.at).localeCompare(String(a.at)) || String(b.created_at).localeCompare(String(a.created_at)));
-  if (!items.length) feed.append(el("div", "empty", viewDay === today ? "No alerts yet today." : "No alerts that session."));
+  if (!items.length) feed.append(el("div", "empty", viewDay === today ? "No alerts yet today." : setups.size && [...setups.values()].every(notAlerted) ? "No alerts were sent this session." : "No alerts that session."));
   renderTabs();
   for (const a of items.slice(0, 80)) {
     const it = el("div", "item"), meta = el("div", "meta");
@@ -599,7 +603,8 @@ function renderTabs() {
   }
   pick.value = viewDay !== today && viewDay !== lastDay ? viewDay : "";
   $("viewNote").textContent = viewDay !== today
-    ? "Showing " + fmtDay(viewDay) + " with final results. Today's setups appear from 9:31 ET and the board switches to them on its own." : "";
+    ? "Showing " + fmtDay(viewDay) + " with final results." + (setups.size && [...setups.values()].every(notAlerted) ? " These setups were not alerted live: the scanner was offline that day and they were rebuilt from history afterwards." : "")
+      + " Today's setups appear from 9:31 ET and the board switches to them on its own." : "";
 }
 
 async function findSessions() {
