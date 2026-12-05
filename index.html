@@ -384,7 +384,7 @@ function drawMarket() {
     b.append(g); lv.append(b);
   }
   if (lv.children.length) { box.append(el("h3", null, "Key levels today"), lv); }
-  const fm = d.flowmap && freshAt(d.flowmap.asOf) ? d.flowmap : null;
+  const fm = d.flowmap && (freshAt(d.flowmap.asOf) || hmMin(d.flowmap.asOf) >= 925) ? d.flowmap : null;   // the flow pull ends at 15:30 ET, so a 15:25+ map is the day's last one
   if (fm) {
     const rowOf = (label, list, cls) => {
       const rows = (Array.isArray(list) ? list : []).filter((x) => x && x.ticker && isFinite(+x.netM)).slice(0, 8); if (!rows.length) return null;
