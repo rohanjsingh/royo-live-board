@@ -63,6 +63,25 @@ h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: u
 .watchtag { font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
   border: 1px dashed var(--line); border-radius: 999px; padding: 2px 8px; }
 .gradenote { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.mkt { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 12px; margin-bottom: 14px; min-width: 0; }
+.mkt h3 { margin: 0; }
+.mkt .mhead { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.mkt .at { color: var(--faint); font: 500 12px var(--mono); }
+.mkt .vibe { font: 800 24px var(--display); letter-spacing: .01em; }
+.mkt .vibe.calls { color: var(--up); } .mkt .vibe.puts { color: var(--down); } .mkt .vibe.neither { color: var(--muted); }
+.mkt .wt { font: 600 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+.mkt p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.mkt p span { color: var(--faint); font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
+.mkt .lv { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.mkt .lvbox { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.mkt .nums { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+.mkt .lvbox b { font: 700 15px var(--mono); }
+.mkt .fm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mkt .fm .lbl { color: var(--faint); font: 11px var(--display); letter-spacing: .08em; text-transform: uppercase; flex: 0 0 62px; }
+.mkt .chip { font: 600 13px var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; white-space: nowrap; }
+.mkt .chip small { font-weight: 500; font-size: 12px; margin-left: 6px; }
+.mkt .chip.up small { color: var(--up); } .mkt .chip.dn small { color: var(--down); }
+.mkt .mnote { color: var(--faint); font-size: 12px; }
 .pill.open { color: var(--accent-b); border-color: #ffd16655; }
 .pill.trimmed { color: var(--up); border-color: #3ddc9755; }
 .pill.closed { color: var(--muted); }
@@ -216,6 +235,7 @@ dialog#chartDlg::backdrop { background: #000a; }
       <select class="pick" id="pick" hidden></select>
       <span class="viewnote" id="viewNote"></span>
     </div>
+    <section class="mkt" id="mkt" aria-label="Market read" hidden></section>
     <div class="tiles" id="tiles"></div>
     <div class="cols" style="margin-top:18px">
       <section>
@@ -328,7 +348,75 @@ function prem(v) { return v == null || v === "" ? "–" : Number(v).toFixed(2); 
 function num(v) { return v == null || v === "" ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
 function setConn(state, text) { $("dot").className = "dot " + state; $("connText").textContent = text; }
 
+// Market strip (royo 12/04): the Mac saves a viewer-safe summary to charts/<day>/_market.json.gz every 5 minutes.
+// Today only. A part whose last update is over 25 minutes old during the session is left out, so nothing stale reads as current.
+let market = null, marketTimer = null;
+const etMin = () => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).split(":"); return (+p[0] % 24) * 60 + +p[1]; };
+const hmMin = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+function freshAt(t) { const now = etMin(), at = hmMin(t); if (at == null) return false; return now < 570 || now >= 960 || now - at <= 25; }
+function netM(v) { v = Number(v); if (!isFinite(v)) return "–"; const a = Math.abs(v); return (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + (a >= 1000 ? (a / 1000).toFixed(2) + "B" : a.toFixed(a >= 100 ? 0 : 1) + "M"); }
+function drawMarket() {
+  const box = $("mkt"); if (!box) return;
+  const d = market && market.day === today && viewDay === today ? market : null;
+  box.replaceChildren();
+  if (!d) { box.hidden = true; return; }
+  const v = d.vibe && freshAt(d.vibe.asOf) && d.vibe.side ? d.vibe : null;
+  if (v) {
+    const side = { calls: "Calls", puts: "Puts", neither: "Neither" }[String(v.side).toLowerCase()] || "Neither";
+    const h = el("div", "mhead"); h.append(el("h3", null, "The Vibe"), el("span", "vibe " + side.toLowerCase(), side));
+    if (v.weight && side !== "Neither") h.append(el("span", "wt", (String(v.weight).toLowerCase() === "half" ? "Half" : "Full") + " weight"));
+    h.append(el("span", "at", (v.since ? "since " + v.since + " · " : "") + "as of " + v.asOf + " ET"));
+    box.append(h);
+    if (v.why) { const p = el("p"); p.append(el("span", null, "Why"), document.createTextNode(v.why)); box.append(p); }
+    if (v.flips) { const p = el("p"); p.append(el("span", null, "Flips it"), document.createTextNode(v.flips)); box.append(p); }
+  }
+  const lv = el("div", "lv");
+  for (const sym of ["QQQ", "SPY", "IWM"]) {
+    const L = d.levels && d.levels[sym]; if (!L || L.spot == null) continue;
+    const b = el("div", "lvbox"), h = el("div", "mhead"); h.append(el("b", null, sym), el("span", "at", L.asOf ? "as of " + L.asOf + " ET" : "")); b.append(h);
+    const g = el("div", "nums"), put = (k, val) => { if (val == null || val === "") return; const c = el("div"); c.append(el("span", null, k), document.createTextNode(val)); g.append(c); };
+    put("Price", num(L.spot)); put("Gamma flip", L.gammaFlip == null ? null : num(L.gammaFlip)); put("Call wall", L.callWall == null ? null : num(L.callWall)); put("Put wall", L.putWall == null ? null : num(L.putWall));
+    const em = L.expectedMove;
+    if (em && typeof em === "object") {
+      const usd = [em.usd, em.abs, em.moveAbs, em.dollars, em.straddle].find((x) => x != null && isFinite(+x)), pct = [em.pct, em.movePct, em.percent].find((x) => x != null && isFinite(+x));
+      put("Expected move", usd != null || pct != null ? "±" + (usd != null ? "$" + num(usd) : "") + (pct != null ? (usd != null ? " (" : "") + (+pct).toFixed(1) + "%" + (usd != null ? ")" : "") : "") : null);
+    }
+    b.append(g); lv.append(b);
+  }
+  if (lv.children.length) { box.append(el("h3", null, "Key levels today"), lv); }
+  const fm = d.flowmap && freshAt(d.flowmap.asOf) ? d.flowmap : null;
+  if (fm) {
+    const rowOf = (label, list, cls) => {
+      const rows = (Array.isArray(list) ? list : []).filter((x) => x && x.ticker && isFinite(+x.netM)).slice(0, 8); if (!rows.length) return null;
+      const r = el("div", "fm"); r.append(el("span", "lbl", label));
+      for (const x of rows) { const c = el("span", "chip " + cls, String(x.ticker)); c.append(el("small", null, netM(x.netM))); r.append(c); }
+      return r;
+    };
+    const up = rowOf("Bullish", fm.bullish, "up"), dn = rowOf("Bearish", fm.bearish, "dn");
+    if (up || dn) {
+      const h = el("div", "mhead"); h.append(el("h3", null, "Flow map"), el("span", "at", "net options premium by ticker · as of " + fm.asOf + " ET")); box.append(h);
+      if (up) box.append(up); if (dn) box.append(dn);
+    }
+  }
+  if (!box.children.length) { box.hidden = true; return; }
+  box.append(el("div", "mnote", (d.note ? String(d.note) + " " : "A read of the market, not a signal. ") + "Prices about 15 minutes delayed. Not financial advice."));
+  box.hidden = false;
+}
+async function loadMarket() {
+  if (viewDay === today && client && typeof DecompressionStream === "function") {
+    try {
+      const sig = await client.storage.from("charts").createSignedUrl(`${today}/_market.json.gz`, 120);
+      if (!sig.error) {
+        const res = await fetch(sig.data.signedUrl, { cache: "no-store" });
+        if (res.ok) market = JSON.parse(await new Response((await res.blob()).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      }
+    } catch (_) {}   // not saved yet, or offline: keep the last copy; the freshness check hides it when it ages
+  }
+  drawMarket();
+}
+
 function render() {
+  drawMarket();
   const when = (r) => String(r.trigger_time || r.first_seen || "");   // the time the setup came out
   const rows = [...setups.values()].sort((a, b) => when(b).localeCompare(when(a)) || String(b.first_seen || "").localeCompare(String(a.first_seen || "")));   // newest first
   const allRows = rows.length;
@@ -473,6 +561,9 @@ async function enter(session) {
   if (!setups.size && lastDay) await load(lastDay);   // nothing yet today: show the last session
   subscribe();
   loadViewers();
+  loadMarket();
+  if (marketTimer) clearInterval(marketTimer);
+  marketTimer = setInterval(() => { if (!document.hidden) loadMarket(); }, 60 * 1000);
 }
 
 const when = (t) => t ? new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(t)) : "not yet";
