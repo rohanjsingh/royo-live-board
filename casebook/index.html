@@ -168,11 +168,19 @@
         (async () => {
           try {
             await whenReady();
-            for (let from = 0; ; from += 1000) {
-              const { data, error } = await client.from(T).select("id,data").eq("coll", coll).range(from, from + 999);
-              if (error) throw error;
+            const PAGE = 200;   // 12/08: small ordered pages with retries; one slow request no longer empties the page
+            for (let from = 0; ; from += PAGE) {
+              let data = null, error = null;
+              for (let attempt = 0; attempt < 4; attempt++) {
+                if (attempt) await new Promise((r) => setTimeout(r, 800 * attempt));
+                try { ({ data, error } = await client.from(T).select("id,data").eq("coll", coll).order("id", { ascending: true }).range(from, from + PAGE - 1)); }
+                catch (e) { data = null; error = e; }
+                if (!error && data) break;
+              }
+              if (error || !data) throw (error || new Error("load failed"));
               for (const r of data) docs.set(r.id, r.data);
-              if (data.length < 1000) break;
+              if (stopped) return;
+              if (data.length < PAGE) break;
             }
             emit();
             channel = client.channel("cb-" + coll + "-" + Math.random().toString(36).slice(2))
