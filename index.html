@@ -236,7 +236,7 @@ html.fx-s-h3 h3 { width: fit-content; max-width: 100%; }
 .sy-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:auto}
 .sy-seg button{border:0;background:transparent;color:var(--muted);font:600 13px var(--mono);padding:0 14px;min-height:34px;cursor:pointer}
 .sy-seg button[aria-pressed=true]{background:linear-gradient(90deg,var(--accent-a),var(--accent));color:#1a1206}
-.sy-fig{position:relative;height:clamp(420px,60vh,600px);touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.sy-fig{position:relative;height:clamp(420px,60vh,600px);touch-action:pan-y;cursor:crosshair;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
 .sy-fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sy-tip{position:absolute;z-index:3;pointer-events:none;background:#101014f2;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;font:500 12.5px var(--mono);width:min(330px,86%);display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .sy-tip .h{display:flex;justify-content:space-between;gap:8px;color:var(--accent-b);font-weight:600}.sy-tip .o{color:var(--muted);margin:2px 0 6px}
@@ -581,6 +581,7 @@ async function loadMarket() {
 }
 
 
+
 // ---------- Stories (royo 12/10): a ticker's day told through flow, gamma and levels. Files behind sign-in in the charts bucket. ----------
 const syQ = (s) => document.querySelector(s);
 const syDay = (d) => { const [y, m, dd] = String(d).split("-").map(Number); return y ? new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : ""; };
@@ -618,7 +619,7 @@ async function loadStories() {
   try { const d = await syFetch("stories/index.json", true); if (Array.isArray(d)) syIndex = d.filter((x) => x && x.id).sort((a, b) => String(b.date + b.ticker).localeCompare(a.date + a.ticker)); } catch (_) {}
   syPicker();
 }
-let syDocs=[], sySel=null, syStep=1, syActive=-1, syHover=-1, syBars=[], syL={}, syRO=null;
+let syDocs=[], sySel=null, syStep=1, syActive=-1, syHover=-1, syBars=[], syL={}, syRO=null, syV=[0,0], syVKey="";
 const SY_KIND={SWEEP:"Sweep",BLOCK:"Block",MULTI:"Spread leg",SPLIT:"Split"};
 const syT=t=>{const d=new Date((t-5*3600)*1000);const h=d.getUTCHours(),m=d.getUTCMinutes();return (h>12?h-12:h)+":"+String(m).padStart(2,"0")};
 const syM=v=>{const a=Math.abs(v);return (v<0?"−":"")+"$"+(a>=1e6?(a/1e6).toFixed(a>=1e7?0:1)+"M":Math.round(a/1e3)+"K")};
@@ -632,37 +633,43 @@ function syBuild(S){
   bars=bars.filter(Boolean);
   for(const p of syPrints(S)){if(p.ts<T0)continue;const i=Math.min(bars.length-1,Math.floor((p.ts-T0)/60/syStep)),x=bars[i];if(!x)continue;x.pr.push(p);if(p.side==="bull")x.net+=p.prem;else if(p.side==="bear")x.net-=p.prem}
   let run=0;for(const x of bars){run+=x.net;x.run=run;x.pr.sort((a,b)=>b.prem-a.prem)}
-  syBars=bars;
+  syBars=bars;const key=S.id+"|"+syStep+"|"+bars.length;if(key!==syVKey){syVKey=key;syV=[0,bars.length]}
 }
+function syClamp(){const N=syBars.length;let [a,b]=syV;let sp=Math.min(N,Math.max(Math.min(12,N),b-a));if(a<0)a=0;if(a+sp>N)a=N-sp;syV=[a,a+sp]}
+function syZoom(f,cx){const [a,b]=syV,sp=b-a,c=cx==null?(a+b)/2:cx,ns=Math.min(syBars.length,Math.max(Math.min(12,syBars.length),sp*f));syV=[c-(c-a)*ns/sp,c-(c-a)*ns/sp+ns];syClamp()}
 function syDraw(){
   const S=syDoc(),fig=syQ("#sy-fig"),s=syQ("#sy-svg");if(!S||!fig||!s||!syBars.length)return;
   const W=fig.clientWidth,H=fig.clientHeight,small=W<520;if(W<120||H<200)return;
-  const bars=syBars,n=bars.length,T0=bars[0].t,R=small?44:58,lft=6,top=22,ph=Math.round(H*.66),gs=ph+top+6,fy=gs+14,fh=H-fy-18,pw=W-lft-R,cw=pw/n;
-  const LV=S.levels||[];let lo=Math.min(...bars.map(b=>b.l)),hi=Math.max(...bars.map(b=>b.h));const pad=(hi-lo)*.04;lo-=pad;hi+=pad;
-  const y=v=>top+(hi-v)/(hi-lo)*ph,x=i=>lft+(i+.5)*cw,F='font-family="IBM Plex Mono,monospace"';
-  syL={lft,cw,n};let o="",lastChip=-99;
-  (S.chapters||[]).forEach((c,k)=>{const a=Math.floor(c.a/syStep),b=Math.min(n,Math.ceil((c.b==null?1e6:c.b)/syStep));if(a>=n)return;
-    const x0=lft+a*cw,x1=lft+b*cw;o+=`<rect x="${x0}" y="${top}" width="${Math.max(0,x1-x0)}" height="${H-top-18}" fill="${syActive===k?"rgba(255,165,61,.09)":k%2?"rgba(255,255,255,.02)":"transparent"}"/><line x1="${x0}" x2="${x0}" y1="${top}" y2="${H-18}" stroke="rgba(255,255,255,.07)"/>`;
+  const A=syBars,N=A.length;if(!(syV[1]>syV[0]))syV=[0,N];syClamp();
+  const v0=syV[0],v1=syV[1],i0=Math.max(0,Math.floor(v0)),i1=Math.min(N,Math.ceil(v1)),T0=A[0].t,R=small?44:58,lft=6,top=22,ph=Math.round(H*.66),gs=ph+top+6,fy=gs+14,fh=H-fy-18,pw=W-lft-R,cw=pw/(v1-v0);
+  const vis=f=>{for(let i=i0;i<i1;i++)f(A[i],i)};
+  const LV=S.levels||[];let lo=Infinity,hi=-Infinity;vis(b=>{lo=Math.min(lo,b.l);hi=Math.max(hi,b.h)});const pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;
+  const y=v=>top+(hi-v)/(hi-lo)*ph,x=i=>lft+(i-v0+.5)*cw,F='font-family="IBM Plex Mono,monospace"';
+  syL={lft,cw,v0,n:N,pw};let o="",ax="",lastChip=-99;
+  (S.chapters||[]).forEach((c,k)=>{const a=c.a/syStep,b=Math.min(N,(c.b==null?1e9:c.b)/syStep);let x0=lft+(a-v0)*cw,x1=lft+(b-v0)*cw;if(x1<=lft||x0>=lft+pw)return;
+    const inView=x0>=lft;x0=Math.max(lft,x0);x1=Math.min(lft+pw,x1);
+    o+=`<rect x="${x0}" y="${top}" width="${Math.max(0,x1-x0)}" height="${H-top-18}" fill="${syActive===k?"rgba(255,165,61,.09)":k%2?"rgba(255,255,255,.02)":"transparent"}"/>`+(inView?`<line x1="${x0}" x2="${x0}" y1="${top}" y2="${H-18}" stroke="rgba(255,255,255,.07)"/>`:"");
     if(x0-lastChip<22)return;lastChip=x0;o+=`<circle cx="${x0+11}" cy="${top-11}" r="9" fill="${syActive===k?"#ffa53d":"#1c1c20"}" stroke="rgba(255,255,255,.15)"/><text x="${x0+11}" y="${top-7}" text-anchor="middle" font-size="11" ${F} fill="${syActive===k?"#1d0f06":"#a2a2ab"}">${k+1}</text>`});
-  const st=(hi-lo)>60?20:(hi-lo)>25?10:5;
-  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)o+=`<line x1="${lft}" x2="${lft+pw}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.04)"/><text x="${W-R+6}" y="${y(v)+4}" font-size="11" ${F} fill="#7c7c86">${v}</text>`;
+  const rg=hi-lo,st=rg>120?20:rg>50?10:rg>20?5:rg>8?2:1;
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){o+=`<line x1="${lft}" x2="${lft+pw}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.04)"/>`;ax+=`<text x="${W-R+6}" y="${y(v)+4}" font-size="11" ${F} fill="#7c7c86">${v}</text>`}
   for(const l of LV){if(l.p<lo||l.p>hi||l.g)continue;const yy=y(l.p);o+=`<line x1="${lft}" x2="${lft+pw}" y1="${yy}" y2="${yy}" stroke="rgba(255,210,94,.35)" stroke-dasharray="5 4"/>`;
     if(!l.nl&&!small)o+=`<text x="${lft+pw-4}" y="${yy-4}" text-anchor="end" font-size="11" ${F} fill="rgba(255,210,94,.8)" paint-order="stroke" stroke="#0e0e10" stroke-width="3">${escH(l.l)} ${escH(l.s)}</text>`}
-  let gp="",prev=false;bars.forEach((b,i)=>{const f=+syGex(S,b.t)[2],ok=f>=lo&&f<=hi;if(ok)gp+=(prev?"L":"M")+(lft+i*cw)+" "+y(f)+"H"+(lft+(i+1)*cw);prev=ok});
+  let gp="",prev=false;vis((b,i)=>{const f=+syGex(S,b.t)[2],ok=f>=lo&&f<=hi;if(ok)gp+=(prev?"L":"M")+(x(i)-cw/2)+" "+y(f)+"H"+(x(i)+cw/2);prev=ok});
   o+=`<path d="${gp}" fill="none" stroke="#9ec5ff" stroke-width="1.5" stroke-dasharray="2 3"/>`;
-  bars.forEach((b,i)=>{const c=b.c>=b.o?"#5be49b":"#ff6f61",bw=Math.max(1,cw*.7);o+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${c}"/><rect x="${x(i)-bw/2}" y="${y(Math.max(b.o,b.c))}" width="${bw}" height="${Math.max(1,Math.abs(y(b.o)-y(b.c)))}" fill="${c}"/>`});
-  bars.forEach((b,i)=>{let ub=0,db=0;for(const p of b.pr){if(p.side==="mid"||p.prem<1e6)continue;const r=Math.min(16,3+Math.sqrt(p.prem/1e6)*3.2);
+  vis((b,i)=>{const c=b.c>=b.o?"#5be49b":"#ff6f61",bw=Math.max(1,Math.min(18,cw*.7));o+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${c}"/><rect x="${x(i)-bw/2}" y="${y(Math.max(b.o,b.c))}" width="${bw}" height="${Math.max(1,Math.abs(y(b.o)-y(b.c)))}" fill="${c}"/>`});
+  vis((b,i)=>{let ub=0,db=0;for(const p of b.pr){if(p.side==="mid"||p.prem<1e6)continue;const r=Math.min(16,3+Math.sqrt(p.prem/1e6)*3.2);
     if(p.side==="bull"){const cy=y(b.l)+6+ub+r;ub+=2*r+2;o+=`<circle cx="${x(i)}" cy="${cy}" r="${r}" fill="rgba(91,228,155,.25)" stroke="#5be49b"/>`}
     else{const cy=y(b.h)-6-db-r;db+=2*r+2;o+=`<circle cx="${x(i)}" cy="${cy}" r="${r}" fill="rgba(255,111,97,.25)" stroke="#ff6f61"/>`}}});
-  const lb=bars[n-1];o+=`<rect x="${W-R+2}" y="${y(lb.c)-9}" width="${R-4}" height="18" rx="4" fill="#ffa53d"/><text x="${W-R+6}" y="${y(lb.c)+4}" font-size="11" font-weight="600" ${F} fill="#1d0f06">${lb.c.toFixed(1)}</text>`;
-  bars.forEach((b,i)=>{const g=syGex(S,b.t);o+=`<rect x="${lft+i*cw}" y="${gs}" width="${cw+.5}" height="6" fill="${g[1]==="positive"?"rgba(91,228,155,.6)":g[1]==="negative"?"rgba(255,111,97,.6)":"rgba(255,255,255,.1)"}"/>`});
-  const mx=Math.max(1,...bars.map(b=>Math.abs(b.net))),mid=fy+fh/2,rmax=Math.max(1,...bars.map(b=>Math.abs(b.run)));
-  o+=`<line x1="${lft}" x2="${lft+pw}" y1="${mid}" y2="${mid}" stroke="rgba(255,255,255,.1)"/><text x="${W-R+6}" y="${fy+10}" font-size="11" ${F} fill="#7c7c86">Net</text><text x="${W-R+6}" y="${fy+24}" font-size="11" ${F} fill="#ffa53d">Run</text>`;
-  bars.forEach((b,i)=>{if(!b.net)return;const hh=Math.abs(b.net)/mx*fh/2;o+=`<rect x="${x(i)-Math.max(1,cw*.35)}" y="${b.net>0?mid-hh:mid}" width="${Math.max(2,cw*.7)}" height="${hh}" fill="${b.net>0?"#5be49b":"#ff6f61"}"/>`});
-  o+=`<path d="${bars.map((b,i)=>(i?"L":"M")+x(i)+" "+(mid-b.run/rmax*fh/2)).join("")}" fill="none" stroke="#ffa53d" stroke-width="1.6"/>`;
-  bars.forEach((b,i)=>{const m=(b.t-T0)/60;if(m%(small?60:30)===0)o+=`<text x="${x(i)}" y="${H-4}" text-anchor="${i?"middle":"start"}" font-size="11" ${F} fill="#7c7c86">${syT(b.t)}</text>`});
-  if(syHover>=0&&syHover<n)o+=`<line x1="${x(syHover)}" x2="${x(syHover)}" y1="${top}" y2="${H-18}" stroke="rgba(255,210,94,.55)"/>`;
-  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=o;
+  const lb=A[i1-1];ax+=`<rect x="${W-R+2}" y="${y(lb.c)-9}" width="${R-4}" height="18" rx="4" fill="#ffa53d"/><text x="${W-R+6}" y="${y(lb.c)+4}" font-size="11" font-weight="600" ${F} fill="#1d0f06">${lb.c.toFixed(1)}</text>`;
+  vis((b,i)=>{const g=syGex(S,b.t);o+=`<rect x="${x(i)-cw/2}" y="${gs}" width="${cw+.5}" height="6" fill="${g[1]==="positive"?"rgba(91,228,155,.6)":g[1]==="negative"?"rgba(255,111,97,.6)":"rgba(255,255,255,.1)"}"/>`});
+  let mx=1,rmax=1;vis(b=>{mx=Math.max(mx,Math.abs(b.net));rmax=Math.max(rmax,Math.abs(b.run))});const mid=fy+fh/2;
+  o+=`<line x1="${lft}" x2="${lft+pw}" y1="${mid}" y2="${mid}" stroke="rgba(255,255,255,.1)"/>`;ax+=`<text x="${W-R+6}" y="${fy+10}" font-size="11" ${F} fill="#7c7c86">Net</text><text x="${W-R+6}" y="${fy+24}" font-size="11" ${F} fill="#ffa53d">Run</text>`;
+  vis((b,i)=>{if(!b.net)return;const hh=Math.abs(b.net)/mx*fh/2,bw=Math.max(2,Math.min(18,cw*.7));o+=`<rect x="${x(i)-bw/2}" y="${b.net>0?mid-hh:mid}" width="${bw}" height="${hh}" fill="${b.net>0?"#5be49b":"#ff6f61"}"/>`});
+  let rp="";vis((b,i)=>{rp+=(rp?"L":"M")+x(i)+" "+(mid-b.run/rmax*fh/2)});o+=`<path d="${rp}" fill="none" stroke="#ffa53d" stroke-width="1.6"/>`;
+  const span=(v1-v0)*syStep,ts=[5,10,15,30,60,120].find(m=>span/m<=(small?5:10))||120;
+  vis((b,i)=>{const m=(b.t-T0)/60;if(m%ts===0&&x(i)>lft+14)ax+=`<text x="${x(i)}" y="${H-4}" text-anchor="middle" font-size="11" ${F} fill="#7c7c86">${syT(b.t)}</text>`});
+  if(syHover>=i0&&syHover<i1)o+=`<line x1="${x(syHover)}" x2="${x(syHover)}" y1="${top}" y2="${H-18}" stroke="rgba(255,210,94,.55)"/>`;
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=`<defs><clipPath id="sy-clip"><rect x="${lft}" y="0" width="${pw}" height="${H}"/></clipPath></defs><g clip-path="url(#sy-clip)">${o}</g>${ax}`;
 }
 function syTip(i,px){
   const S=syDoc(),tip=syQ("#sy-tip"),b=syBars[i];if(!b||!S){tip.style.display="none";return}
@@ -687,23 +694,42 @@ function renderSY(){
   body.innerHTML=`<div class="panel"><div class="hint">${escH(S.ticker)} · ${escH(syDay(S.date))}${S.asOf?" · data to "+escH(S.asOf):""}</div><h1>${escH(S.title||"")}</h1><p class="lede">${escH(S.sub||"")}</p>
       <div class="sy-tiles">${tiles.map(t=>`<div class="sy-tile"><b>${escH(t[0])}</b><span>${escH(t[1])}</span></div>`).join("")}</div></div>
     <div class="panel"><div class="sy-bar"><h2>Chart with flow</h2><div class="sy-leg"><span><i style="background:var(--up)"></i>Bullish print</span><span><i style="background:var(--down)"></i>Bearish print</span><span><i style="background:#9ec5ff;border-radius:2px;height:3px"></i>Gamma flip</span></div>
-      <div class="sy-seg" role="group" aria-label="Candle size"><button type="button" data-step="1" aria-pressed="${syStep===1}">1m</button><button type="button" data-step="5" aria-pressed="${syStep===5}">5m</button></div></div>
+      <div class="sy-seg" role="group" aria-label="Zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="reset">Reset</button></div>
+      <div class="sy-seg" role="group" aria-label="Candle size" style="margin-left:0"><button type="button" data-step="1" aria-pressed="${syStep===1}">1m</button><button type="button" data-step="5" aria-pressed="${syStep===5}">5m</button></div></div>
       <div class="sy-fig" id="sy-fig"><svg id="sy-svg" role="img" aria-label="Candles with options flow markers"></svg><div class="sy-tip" id="sy-tip"></div></div>
-      <p class="hint" style="margin:8px 0 0">Bubbles: single-leg prints of $1M and up, sized by premium, bullish under the candle and bearish over it. Strip: gamma regime (green positive, red negative). Bottom: net single-leg flow per candle ($150K+ prints) and the running total. Hover or tap a candle to see its prints.</p></div>
+      <p class="hint" style="margin:8px 0 0">Bubbles: single-leg prints of $1M and up, sized by premium, bullish under the candle and bearish over it. Strip: gamma regime (green positive, red negative). Bottom: net single-leg flow per candle ($150K+ prints) and the running total. Hover or tap a candle to see its prints. Drag to move, scroll or pinch to zoom, double-click to reset.</p></div>
     <div class="sy-chs">${(S.chapters||[]).map((c,k)=>`<button type="button" class="sy-ch" aria-pressed="${syActive===k}" data-k="${k}"><span class="t">${k+1} · ${escH(c.t)}</span><h3>${escH(c.h)}</h3><p>${escH(c.p)}</p>${c.k?`<span class="k">${escH(c.k)}</span>`:""}</button>`).join("")}</div>
     <div class="sy-two"><div class="panel"><div class="sy-bar"><h2>Where it stands</h2></div>${(S.now||[]).map(t=>`<p>${escH(t)}</p>`).join("")}</div>
       <div class="panel"><div class="sy-bar"><h2>Levels</h2></div><div class="sy-lad">${lv.map(l=>`<div class="${l.now?"now":""}"><span>${escH(l.l)}</span><span>${escH(l.s)}</span></div>`).join("")}</div></div></div>
     <p class="hint">Bullflow flow and gamma snapshots from the scanner, Yahoo candles (about 15 minutes delayed), times Eastern. Two-leg spreads count as neutral. Bullish = calls at the ask or puts at the bid; bearish = puts at the ask or calls at the bid. A sale at the bid can be a close rather than a new bet. Not financial advice.</p>`;
   syHover=-1;syBuild(S);
   const fig=syQ("#sy-fig");
-  const pick=e=>{const r=fig.getBoundingClientRect(),px=e.clientX-r.left,i=Math.floor((px-syL.lft)/syL.cw);if(i<0||i>=syL.n){syHover=-1;syQ("#sy-tip").style.display="none";syDraw();return}syHover=i;syDraw();syTip(i,px)};
-  fig.addEventListener("pointermove",pick);fig.addEventListener("pointerdown",pick);
-  fig.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){syHover=-1;syQ("#sy-tip").style.display="none";syDraw()}});
+  const tipOff=()=>{syHover=-1;syQ("#sy-tip").style.display="none"};
+  const idxAt=px=>syL.v0+(px-syL.lft)/syL.cw;
+  const pick=e=>{const r=fig.getBoundingClientRect(),px=e.clientX-r.left,i=Math.floor(idxAt(px));if(px<syL.lft||px>syL.lft+syL.pw||i<0||i>=syL.n){tipOff();syDraw();return}syHover=i;syDraw();syTip(i,px)};
+  const pts=new Map();let drag=null,pinch=null;   // drag to move, wheel or pinch to zoom, double-click to reset
+  fig.addEventListener("pointerdown",e=>{pts.set(e.pointerId,e.clientX);
+    if(pts.size===2){const xs=[...pts.values()];pinch={d:Math.abs(xs[0]-xs[1])||1,v:[...syV]};drag=null;tipOff();return}
+    drag={x:e.clientX,v:[...syV],moved:false};if(e.pointerType!=="mouse")pick(e)});
+  fig.addEventListener("pointermove",e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,e.clientX);
+    if(pinch&&pts.size===2){const xs=[...pts.values()],r=fig.getBoundingClientRect(),d=Math.abs(xs[0]-xs[1])||1,c=pinch.v[0]+(((xs[0]+xs[1])/2-r.left)-syL.lft)/(syL.pw/(pinch.v[1]-pinch.v[0]));
+      syV=[...pinch.v];syZoom(pinch.d/d,c);tipOff();syDraw();return}
+    if(drag&&(e.pointerType!=="mouse"||e.buttons&1)){const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<5){if(e.pointerType==="mouse")pick(e);return}
+      drag.moved=true;try{fig.setPointerCapture(e.pointerId)}catch(_){}fig.style.cursor="grabbing";const sp=drag.v[1]-drag.v[0],di=-dx/(syL.pw/sp);syV=[drag.v[0]+di,drag.v[1]+di];syClamp();tipOff();syDraw();return}
+    pick(e)});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){drag=null;fig.style.cursor=""}};
+  fig.addEventListener("pointerup",up);fig.addEventListener("pointercancel",up);
+  fig.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!(drag&&drag.moved)){tipOff();syDraw()}});
+  fig.addEventListener("wheel",e=>{e.preventDefault();const r=fig.getBoundingClientRect(),px=e.clientX-r.left;
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){const di=e.deltaX/syL.cw;syV=[syV[0]+di,syV[1]+di];syClamp()}else syZoom(Math.exp(e.deltaY*(e.ctrlKey?.01:.0022)),idxAt(px));
+    tipOff();syDraw()},{passive:false});
+  fig.addEventListener("dblclick",()=>{syV=[0,syBars.length];syDraw()});
   if(syRO)syRO.disconnect();syRO=new ResizeObserver(()=>{syDraw();syQ("#sy-tip").style.display="none"});syRO.observe(fig);
   syDraw();
 }
 syQ("#story").addEventListener("click",e=>{
   const c=e.target.closest("[data-sy]");if(c){syOpen(c.dataset.sy);return}
+  const zm=e.target.closest("[data-zoom]");if(zm){const z=zm.dataset.zoom;if(z==="reset")syV=[0,syBars.length];else syZoom(z==="in"?.6:1/.6);syHover=-1;syQ("#sy-tip").style.display="none";syDraw();return}
   const st=e.target.closest("[data-step]");if(st){syStep=+st.dataset.step;for(const b of st.parentElement.children)b.setAttribute("aria-pressed",b===st);syHover=-1;syQ("#sy-tip").style.display="none";syBuild(syDoc());syDraw();return}
   const ch=e.target.closest(".sy-ch");if(ch){const k=+ch.dataset.k;syActive=syActive===k?-1:k;for(const x of ch.parentElement.children)x.setAttribute("aria-pressed",+x.dataset.k===syActive);syDraw();
     if(syActive>=0)syQ("#sy-fig").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
