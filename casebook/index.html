@@ -728,6 +728,25 @@ button.tv-print:hover{border-color:var(--accent)}
 .ix-md td:first-child,.ix-md th:first-child{text-align:left}
 /* daily report tab (nightly scanner + flow report) */
 .rp-sec{display:flex;flex-direction:column;gap:14px}
+.my-form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end}
+.my-form label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.my-form input,.my-form select,.my-close input{font:16px var(--f-data);background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:100%}
+.my-card{display:grid;gap:12px}.my-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.my-hd h2{margin:0;font-family:var(--f-display);font-size:22px}.my-hd .sub{color:var(--muted);font:500 13px var(--f-data)}
+.my-nums{display:flex;flex-wrap:wrap;gap:8px}.my-n{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;background:var(--panel-2);flex:1 1 130px;min-width:0}
+.my-n b{font:600 20px var(--f-data);white-space:nowrap}.my-n span{color:var(--muted);font-size:12px}
+.my-n.pos b{color:var(--win)}.my-n.neg b{color:var(--loss)}
+.my-two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.my-t{width:100%;border-collapse:collapse;font:500 12.5px var(--f-data)}.my-t td,.my-t th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.my-t td:first-child,.my-t th:first-child,.my-t td.l{text-align:left}.my-t th{color:var(--muted);font-weight:600}
+.my-t .add{color:var(--win)}.my-t .sell{color:var(--loss)}.my-scroll{max-height:320px;overflow:auto}
+.my-ping{border-left:3px solid var(--loss);padding:6px 10px;background:var(--loss-bg);border-radius:8px;font-size:13px}.my-ping b{font-family:var(--f-data)}
+.my-stale{color:var(--accent);font-size:12.5px}
+.my-close{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.my-close input{width:120px}
+#my-toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;width:min(560px,94vw);display:grid;gap:8px}
+#my-toast .tt{background:#2a0f0c;border:1px solid var(--loss);border-radius:14px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:flex;gap:10px;align-items:flex-start;font-size:14px}
+#my-toast .tt b{display:block;color:var(--loss)}#my-toast button{margin-left:auto}
+@media (prefers-reduced-motion:no-preference){#my-toast .tt{animation:myIn .25s ease-out}@keyframes myIn{from{transform:translateY(-8px);opacity:0}}}
 .sy h1{margin:4px 0 6px;font-family:var(--f-display);font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;max-width:28ch}
 .sy .lede{color:var(--muted);font-size:14.5px;max-width:75ch;margin:0}
 .sy-tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sy-tile{border:1px solid var(--line);border-radius:12px;padding:7px 12px;display:grid;background:var(--panel-2)}
@@ -829,7 +848,7 @@ table.gs-t tr.r-en td.k{box-shadow:inset 3px 0 0 var(--accent)} table.gs-t tr.r-
 <header class="top wrap">
   <div class="topbar">
     <div class="brand"><h1>Setup Library</h1><span>Gamma and options flow setups that led to big moves</span></div>
-    <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="cases" aria-selected="true">Library</button><button type="button" role="tab" data-tab="reads" aria-selected="false">Reads</button><button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist</button><button type="button" role="tab" data-tab="bt" aria-selected="false">Backtest</button><button type="button" role="tab" data-tab="st" aria-selected="false">Stats</button><button type="button" role="tab" data-tab="mk" aria-selected="false">Market</button><button type="button" role="tab" data-tab="sy" aria-selected="false">Stories</button><button type="button" role="tab" data-tab="ix" aria-selected="false">Index flow</button><button type="button" role="tab" data-tab="sx" aria-selected="false">Stock flow</button><button type="button" role="tab" data-tab="rp" aria-selected="false">Daily report</button><button type="button" role="tab" data-tab="fd" aria-selected="false">Flow of the day</button><button type="button" role="tab" data-tab="gs" aria-selected="false">Gamma Setups</button><button type="button" role="tab" data-tab="ti" aria-selected="false">Trade Ideas</button></nav>
+    <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="cases" aria-selected="true">Library</button><button type="button" role="tab" data-tab="reads" aria-selected="false">Reads</button><button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist</button><button type="button" role="tab" data-tab="bt" aria-selected="false">Backtest</button><button type="button" role="tab" data-tab="st" aria-selected="false">Stats</button><button type="button" role="tab" data-tab="mk" aria-selected="false">Market</button><button type="button" role="tab" data-tab="sy" aria-selected="false">Stories</button><button type="button" role="tab" data-tab="my" aria-selected="false">My trades</button><button type="button" role="tab" data-tab="ix" aria-selected="false">Index flow</button><button type="button" role="tab" data-tab="sx" aria-selected="false">Stock flow</button><button type="button" role="tab" data-tab="rp" aria-selected="false">Daily report</button><button type="button" role="tab" data-tab="fd" aria-selected="false">Flow of the day</button><button type="button" role="tab" data-tab="gs" aria-selected="false">Gamma Setups</button><button type="button" role="tab" data-tab="ti" aria-selected="false">Trade Ideas</button></nav>
     <button class="btn" id="btn-guide" type="button">Grading guide</button>
     <button class="btn" id="btn-export-json" type="button">Export JSON</button>
     <button class="btn" id="btn-export-csv" type="button">Export CSV</button>
@@ -1005,6 +1024,26 @@ table.gs-t tr.r-en td.k{box-shadow:inset 3px 0 0 var(--accent)} table.gs-t tr.r-
       <p class="hint" style="margin:8px 0 0">A read of the market, not a signal. The Vibe is a label worked out from price and flow every 5 minutes; it never changes a setup's score, alert, stop or exit. Prices are about 15 minutes delayed. Times are Eastern. Not financial advice.</p>
     </div>
     <div id="mk-body" class="rp-sec"></div>
+  </div>
+</main>
+<main class="wrap" id="my-view" hidden>
+  <div class="ix my">
+    <div class="panel" style="padding:12px 16px">
+      <div class="ix-top"><b>My trades</b><span class="hint" id="my-upd"></span><button type="button" class="chip" id="my-notif">Allow desktop alerts</button><button type="button" class="chip" id="my-addbtn" aria-expanded="false">Add a trade</button></div>
+      <form class="my-form" id="my-form" hidden>
+        <label>Ticker<input name="ticker" required autocomplete="off" placeholder="MU"></label>
+        <label>Call / put<select name="cp"><option value="P">Put</option><option value="C">Call</option></select></label>
+        <label>Strike<input name="strike" required inputmode="decimal" placeholder="675"></label>
+        <label>Expiry<input name="exp" type="date" required></label>
+        <label>Long / short<select name="side"><option value="long">Bought (long)</option><option value="short">Sold (short)</option></select></label>
+        <label>Contracts<input name="qty" required inputmode="numeric" placeholder="10"></label>
+        <label>Entry price<input name="entry" required inputmode="decimal" placeholder="5.15"></label>
+        <label>Entered (ET)<input name="at" type="datetime-local" required></label>
+        <button class="btn primary" type="submit">Save trade</button>
+      </form>
+      <p class="hint" style="margin:8px 0 0">Your own trades, admin only. The Mac updates prices and flow about every minute while it's awake (option quotes from Yahoo, ~15 min delayed at worst). A banner and a sound go off on any tab when your contract sells at the bid ($90K+) or a $1M+ print goes against you. Not financial advice.</p>
+    </div>
+    <div id="my-body" class="rp-sec"></div>
   </div>
 </main>
 <main class="wrap" id="sy-view" hidden>
@@ -2726,7 +2765,7 @@ let reads=[], readSel=null, readKind="intraday", comments=null;
 try{readSel=localStorage.getItem("casebook-read")}catch(e){}
 function setTab(t){
   document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  $("#cases-view").hidden=t!=="cases"&&t!=="bt";$("#reads-view").hidden=t!=="reads";$("#watch-view").hidden=t!=="watch";$("#ix-view").hidden=t!=="ix"&&t!=="sx";$("#rp-view").hidden=t!=="rp";$("#fd-view").hidden=t!=="fd";$("#st-view").hidden=t!=="st";$("#mk-view").hidden=t!=="mk";$("#sy-view").hidden=t!=="sy";$("#gs-view").hidden=t!=="gs";$("#ti-view").hidden=t!=="ti";
+  $("#cases-view").hidden=t!=="cases"&&t!=="bt";$("#reads-view").hidden=t!=="reads";$("#watch-view").hidden=t!=="watch";$("#ix-view").hidden=t!=="ix"&&t!=="sx";$("#rp-view").hidden=t!=="rp";$("#fd-view").hidden=t!=="fd";$("#st-view").hidden=t!=="st";$("#mk-view").hidden=t!=="mk";$("#sy-view").hidden=t!=="sy";$("#my-view").hidden=t!=="my";$("#gs-view").hidden=t!=="gs";$("#ti-view").hidden=t!=="ti";
   btOn=t==="bt";$("#bt-sec").hidden=!btOn;$("#list-sec").hidden=btOn;$("#live-sec").style.display=btOn?"none":"";
   ["#btn-export-json","#btn-export-csv","#lbl-import","#btn-new"].forEach(s=>$(s).style.display=t==="cases"?"":"none");
   try{localStorage.setItem("casebook-tab",t)}catch(e){}
@@ -2739,6 +2778,7 @@ function setTab(t){
   if(t==="st")renderST();
   if(t==="mk")renderMK();
   if(t==="sy")renderSY();
+  if(t==="my")renderMY();
   if(t==="gs")renderGS();
   if(t==="ti")renderTI();
 }
@@ -3147,6 +3187,83 @@ function rpPick(id){rpSel=id;try{localStorage.setItem("casebook-rp",id)}catch(e)
 $("#rp-pick").onclick=e=>{const b=e.target.closest(".chip");if(b)rpPick(b.dataset.v)};
 $("#rp-pick").onchange=e=>{if(e.target.id==="rp-date")rpPick(e.target.value)};
 $("#rp-jump").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const el=$("#rp-s"+b.dataset.j);if(el)el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+/* ---------- my trades (royo's own open trades; myTrades/{id} from this page, myTradesLive/{id} from the Mac) ---------- */
+let myTrades=[], myLive={}, myPrimed=false, myClosing=null;
+const myT=ts=>{const d=new Date(ts*1000);return d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})};
+const myM=v=>{const a=Math.abs(v);return (v<0?"−":"")+"$"+(a>=1e6?(a/1e6).toFixed(2)+"M":a>=1e4?Math.round(a/1e3)+"K":a.toLocaleString("en-US",{maximumFractionDigits:0}))};
+const myK=t=>`${t.ticker} ${(+t.strike)}${t.cp} ${String(t.exp).slice(5).replace("-","/")}`;
+function myEtTs(local){   // "YYYY-MM-DDTHH:MM" in New York time -> unix seconds
+  const [d,tm]=String(local).split("T");const [y,mo,da]=d.split("-").map(Number);const [h,mi]=tm.split(":").map(Number);
+  const guess=Date.UTC(y,mo-1,da,h,mi);const off=new Date(guess).toLocaleString("en-US",{timeZone:"America/New_York",timeZoneName:"shortOffset"}).match(/GMT([+-]\d+)/);
+  return Math.round((guess-(off?+off[1]:-5)*3600e3)/1000)}
+function mySeen(){try{return new Set(JSON.parse(localStorage.getItem("my-seen")||"[]"))}catch(e){return new Set()}}
+function mySave(s){try{localStorage.setItem("my-seen",JSON.stringify([...s].slice(-500)))}catch(e){}}
+function myBeep(){try{const C=window.AudioContext||window.webkitAudioContext;const c=new C();[0,.18].forEach(dt=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime+dt);g.gain.exponentialRampToValueAtTime(.25,c.currentTime+dt+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dt+.16);o.connect(g).connect(c.destination);o.start(c.currentTime+dt);o.stop(c.currentTime+dt+.17)})}catch(e){}}
+function myToast(title,body){let box=document.getElementById("my-toast");if(!box){box=document.createElement("div");box.id="my-toast";box.setAttribute("role","alert");document.body.appendChild(box)}
+  const el=document.createElement("div");el.className="tt";el.innerHTML=`<div><b>${esc(title)}</b>${esc(body)}</div><button type="button" class="chip">Dismiss</button>`;
+  el.querySelector("button").onclick=()=>el.remove();box.prepend(el);while(box.children.length>4)box.lastChild.remove()}
+function myPings(){
+  const seen=mySeen();let fresh=[];
+  for(const t of myTrades){if((t.status||"open")!=="open")continue;const L=myLive[t.id];if(!L)continue;
+    for(const p of L.pings||[]){const k=t.id+"|"+p.id;if(seen.has(k))continue;seen.add(k);if(myPrimed)fresh.push([t,p])}}
+  mySave(seen);if(myTrades.length&&Object.keys(myLive).length)myPrimed=true;
+  for(const [t,p] of fresh){const body=`${p.k}${p.cp} ${String(p.exp).slice(5).replace("-","/")} ${p.fill} ${myM(p.prem)} at ${myT(p.ts)}, ${t.ticker} ${p.spot}`;
+    myToast(`${myK(t)}: ${p.why}`,body);
+    try{if(window.Notification&&Notification.permission==="granted")new Notification(`${myK(t)}: ${p.why}`,{body})}catch(e){}}
+  if(fresh.length)myBeep();
+}
+function myRows(list,cls){return list.slice().reverse().map(p=>`<tr><td>${myT(p.ts)}</td><td class="l ${cls?cls(p):""}">${esc(p.k+p.cp+" "+String(p.exp).slice(5).replace("-","/"))} ${esc(p.fill||"")}</td><td>${esc(String(p.kind||"").slice(0,5).toLowerCase())}</td><td>${p.size??""}</td><td>${p.px!=null?(+p.px).toFixed(2):""}</td><td>${myM(+p.prem||0)}</td></tr>`).join("")}
+function renderMY(){
+  const body=$("#my-body");if(!body)return;
+  const open=myTrades.filter(t=>(t.status||"open")==="open").sort((a,b)=>(b.enteredTs||0)-(a.enteredTs||0));
+  const closed=myTrades.filter(t=>t.status==="closed").sort((a,b)=>(b.closedTs||0)-(a.closedTs||0)).slice(0,10);
+  const up=Math.max(0,...open.map(t=>(myLive[t.id]||{}).updatedAt||0));
+  $("#my-upd").textContent=up?"Mac update "+myT(up):"";
+  if(!myTrades.length){body.innerHTML=`<div class="ix-empty"><b>No trades yet.</b><br>Tap "Add a trade" and enter the contract, size, entry and time.</div>`;return}
+  const now=Date.now()/1000;
+  body.innerHTML=open.map(t=>{const L=myLive[t.id]||{},q=L.quote||{},sgn=t.side==="short"?-1:1,qty=+t.qty||0,e=+t.entry||0;
+    const mark=q.mid!=null?+q.mid:null,pl=mark!=null?(mark-e)*qty*100*sgn:null,plp=mark!=null&&e?((mark/e-1)*100*sgn):null;
+    const con=(L.contractPrints||[]),since=con.filter(p=>p.ts>=(t.enteredTs||0));
+    const tally=a=>{let ad=0,se=0;for(const p of a){if(p.fill==="Ask"||p.fill==="Above Ask")ad+=+p.size||0;else if(p.fill==="Bid"||p.fill==="Below Bid")se+=+p.size||0}return [ad,se]};
+    const [ad,se]=tally(con),[ad2,se2]=tally(since);
+    const stale=L.updatedAt&&now-L.updatedAt>180?`<span class="my-stale">No Mac update for ${Math.round((now-L.updatedAt)/60)} min. Is the Mac awake and trade_watch running?</span>`:!L.updatedAt?`<span class="my-stale">Waiting for the Mac's first update.</span>`:"";
+    const sideCls=p=>(p.fill==="Ask"||p.fill==="Above Ask")?"add":(p.fill==="Bid"||p.fill==="Below Bid")?"sell":"";
+    return `<div class="panel my-card" data-id="${esc(t.id)}">
+      <div class="my-hd"><h2>${esc(myK(t))}</h2><span class="sub">${t.side==="short"?"Sold":"Bought"} ${qty} at ${e.toFixed(2)} · ${t.enteredTs?myT(t.enteredTs)+" ET":""}</span>${stale}</div>
+      <div class="my-nums">
+        <div class="my-n"><b>${mark!=null?mark.toFixed(2):"–"}</b><span>Mark (mid) · bid ${q.bid??"–"} / ask ${q.ask??"–"}</span></div>
+        <div class="my-n ${pl==null?"":pl>=0?"pos":"neg"}"><b>${pl==null?"–":(pl>=0?"+":"")+myM(pl)}</b><span>P&amp;L${plp==null?"":" · "+(plp>=0?"+":"")+plp.toFixed(1)+"%"}</span></div>
+        <div class="my-n"><b>${q.spot!=null?(+q.spot).toFixed(2):"–"}</b><span>${esc(t.ticker)} price</span></div>
+        <div class="my-n"><b>${ad2}/${se2}</b><span>Contract at ask / bid since entry</span></div>
+        <div class="my-n"><b>${ad}/${se}</b><span>All day · OI ${q.oi??"–"} · vol ${q.vol??"–"}</span></div>
+      </div>
+      ${(L.pings||[]).length?`<div><div class="hint" style="margin-bottom:6px">Pings since entry (newest first)</div><div style="display:grid;gap:6px">${(L.pings||[]).slice(-8).reverse().map(p=>`<div class="my-ping"><b>${myT(p.ts)}</b> ${esc(p.why)}: ${esc(p.k+p.cp+" "+String(p.exp).slice(5).replace("-","/"))} ${esc(p.fill)} ${myM(+p.prem||0)}, ${esc(t.ticker)} ${p.spot}</div>`).join("")}</div></div>`:`<p class="hint" style="margin:0">No pings since entry: your contract hasn't sold at the bid in size and no $1M+ print has gone against you.</p>`}
+      <div class="my-two">
+        <div><div class="hint" style="margin-bottom:4px">Your contract today (green = bought at the ask, red = sold at the bid)</div><div class="my-scroll"><table class="my-t"><thead><tr><th>Time</th><th>Print</th><th>Type</th><th>Size</th><th>Price</th><th>Prem</th></tr></thead><tbody>${myRows(con,sideCls)||'<tr><td colspan="6" class="l">No $50K+ prints yet.</td></tr>'}</tbody></table></div></div>
+        <div><div class="hint" style="margin-bottom:4px">$1M+ prints against you</div><div class="my-scroll"><table class="my-t"><tbody>${myRows(L.against||[])||'<tr><td class="l">None today.</td></tr>'}</tbody></table></div>
+          <div class="hint" style="margin:10px 0 4px">$1M+ prints with you</div><div class="my-scroll"><table class="my-t"><tbody>${myRows(L.with||[])||'<tr><td class="l">None today.</td></tr>'}</tbody></table></div></div>
+      </div>
+      <div class="my-close">${myClosing===t.id?`<label>Exit price <input data-exit inputmode="decimal" value="${mark!=null?mark.toFixed(2):""}"></label><button type="button" class="btn primary" data-act="close-ok">Mark closed</button><button type="button" class="chip" data-act="close-no">Cancel</button>`:`<button type="button" class="chip" data-act="close">Close this trade</button>`}</div>
+    </div>`}).join("")+(closed.length?`<div class="panel"><div class="hint" style="margin-bottom:6px">Closed</div><table class="my-t"><tbody>${closed.map(t=>{const sgn=t.side==="short"?-1:1,pl=((+t.exit||0)-(+t.entry||0))*(+t.qty||0)*100*sgn;return `<tr><td class="l">${esc(myK(t))}</td><td>${+t.qty||0} @ ${(+t.entry||0).toFixed(2)} → ${(+t.exit||0).toFixed(2)}</td><td class="${pl>=0?"add":"sell"}">${(pl>=0?"+":"")+myM(pl)}</td></tr>`}).join("")}</tbody></table></div>`:"");
+}
+$("#my-view").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="my-addbtn"){const f=$("#my-form");f.hidden=!f.hidden;b.setAttribute("aria-expanded",!f.hidden);
+    if(!f.hidden&&!f.at.value){const n=new Date(),p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(n),g=k=>p.find(x=>x.type===k).value;f.at.value=`${g("year")}-${g("month")}-${g("day")}T${g("hour")}:${g("minute")}`}return}
+  if(b.id==="my-notif"){try{if(window.Notification)await Notification.requestPermission();b.textContent=window.Notification&&Notification.permission==="granted"?"Desktop alerts on":"Desktop alerts blocked"}catch(err){}myBeep();return}
+  const card=b.closest(".my-card");if(!card)return;const id=card.dataset.id;
+  if(b.dataset.act==="close"){myClosing=id;renderMY();return}
+  if(b.dataset.act==="close-no"){myClosing=null;renderMY();return}
+  if(b.dataset.act==="close-ok"){const v=parseFloat(card.querySelector("[data-exit]").value);if(!(v>=0))return;
+    try{await db.collection("myTrades").doc(id).update({status:"closed",exit:v,closedTs:Math.round(Date.now()/1000)})}catch(err){}myClosing=null;return}
+});
+$("#my-form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;
+  const t={ticker:f.ticker.value.trim().toUpperCase(),cp:f.cp.value,strike:parseFloat(f.strike.value),exp:f.exp.value,side:f.side.value,qty:parseInt(f.qty.value,10),entry:parseFloat(f.entry.value),enteredTs:myEtTs(f.at.value),enteredAt:f.at.value,status:"open",createdAt:new Date().toISOString()};
+  if(!t.ticker||!(t.strike>0)||!t.exp||!(t.qty>0)||!(t.entry>=0))return;
+  const id=`${f.at.value.slice(0,10)}-${t.ticker}-${t.strike}${t.cp}-${t.exp}-${Date.now().toString(36).slice(-4)}`;
+  try{await db.collection("myTrades").doc(id).set(t);f.reset();f.hidden=true;$("#my-addbtn").setAttribute("aria-expanded","false")}catch(err){}
+});
+
 /* ---------- stories (one ticker's day told through flow, gamma and levels; stories/{DATE-TICKER}) ---------- */
 let syDocs=[], sySel=null, syStep=1, syActive=-1, syHover=-1, syBars=[], syL={}, syRO=null;
 const SY_KIND={SWEEP:"Sweep",BLOCK:"Block",MULTI:"Spread leg",SPLIT:"Split"};
@@ -3606,7 +3723,7 @@ $("#mig-go").onclick=async()=>{
 };
 /* ---------- boot ---------- */
 buildFilters();renderLegend();render();
-try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t==="bt"||t==="ix"||t==="sx"||t==="rp"||t==="fd"||t==="st"||t==="mk"||t==="sy"||t==="gs")setTab(t)}catch(e){}
+try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t==="bt"||t==="ix"||t==="sx"||t==="rp"||t==="fd"||t==="st"||t==="mk"||t==="sy"||t==="my"||t==="gs")setTab(t)}catch(e){}
 (async()=>{
   const C=window.claude;
   if(!C||!C.use){loaded=true;notice("Saving isn't available here. Entries you add will last until you close the page.");render();return}
@@ -3622,6 +3739,8 @@ try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t=
   db.collection("optionsBT").onSnapshot(snap=>{const m={};snap.docs.forEach(s=>{const d=s.data();m[d.date||s.id]=d});optByDay=m;if(btOn)renderBT()},()=>{});
   db.collection("indexFlow").onSnapshot(snap=>{ixDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ix-view").hidden)renderIX()},()=>{});
   db.collection("questions").onSnapshot(snap=>{qaDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ix-view").hidden)renderQA()},()=>{});
+  db.collection("myTrades").onSnapshot(snap=>{myTrades=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#my-view").hidden)renderMY()},()=>{});
+  db.collection("myTradesLive").onSnapshot(snap=>{myLive={};for(const s of snap.docs)myLive[s.id]=s.data();myPings();if(!$("#my-view").hidden)renderMY()},()=>{});
   db.collection("stories").onSnapshot(snap=>{syDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#sy-view").hidden)renderSY()},()=>{});
   db.collection("market").onSnapshot(snap=>{mkDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#mk-view").hidden)renderMK()},()=>{});
   db.collection("flowDay").onSnapshot(snap=>{fdDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#fd-view").hidden)renderFD()},()=>{});
