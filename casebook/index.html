@@ -728,6 +728,29 @@ button.tv-print:hover{border-color:var(--accent)}
 .ix-md td:first-child,.ix-md th:first-child{text-align:left}
 /* daily report tab (nightly scanner + flow report) */
 .rp-sec{display:flex;flex-direction:column;gap:14px}
+.sy h1{margin:4px 0 6px;font-family:var(--f-display);font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;max-width:28ch}
+.sy .lede{color:var(--muted);font-size:14.5px;max-width:75ch;margin:0}
+.sy-tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sy-tile{border:1px solid var(--line);border-radius:12px;padding:7px 12px;display:grid;background:var(--panel-2)}
+.sy-tile b{font:600 17px var(--f-data);white-space:nowrap}.sy-tile span{color:var(--muted);font-size:12px}
+.sy-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:8px}.sy-bar h2{margin:0;font-size:15px}
+.sy-leg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font:500 12px var(--f-data)}.sy-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sy-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:auto}
+.sy-seg button{border:0;background:transparent;color:var(--muted);font:600 13px var(--f-data);padding:0 14px;min-height:34px;cursor:pointer}
+.sy-seg button[aria-pressed=true]{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:var(--accent-ink)}
+.sy-fig{position:relative;height:clamp(420px,60vh,600px);touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.sy-fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sy-tip{position:absolute;z-index:3;pointer-events:none;background:#101014f2;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;font:500 12.5px var(--f-data);width:min(330px,86%);display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sy-tip .h{display:flex;justify-content:space-between;gap:8px;color:var(--accent-3);font-weight:600}.sy-tip .o{color:var(--muted);margin:2px 0 6px}
+.sy-tip .p{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid var(--line)}.sy-tip .p span:last-child{white-space:nowrap}
+.sy-tip .none{color:var(--muted)}.sy .bull{color:var(--win)}.sy .bear{color:var(--loss)}.sy .mid{color:var(--muted)}
+.sy-chs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.sy-ch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;align-content:start;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.sy-ch[aria-pressed=true]{border-color:var(--accent);background:var(--warn-bg)}
+.sy-ch .t{font:600 12.5px var(--f-data);color:var(--accent-3)}.sy-ch h3{margin:0;font-size:15.5px;line-height:1.25}.sy-ch p{margin:0;font-size:13.5px}.sy-ch .k{font:500 12px var(--f-data);color:var(--muted)}
+.sy-two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.sy-two p{margin:0 0 8px;font-size:14px}
+.sy-lad{display:grid;gap:3px;font-size:13.5px}.sy-lad div{display:flex;justify-content:space-between;gap:10px;padding:5px 9px;border-radius:8px}
+.sy-lad div span:last-child{font-family:var(--f-data);white-space:nowrap}.sy-lad .now{background:var(--panel-2);color:var(--accent);font-weight:700}
 .mk h2{margin:0;font-size:15px;display:inline-block;margin-right:10px} .mk .sub{color:var(--muted);font-size:12px} .mk .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 .mk-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:8px}
 .mk-big{font-family:var(--f-display);font-size:40px;font-weight:800;line-height:1} .mk-calls{color:var(--win)} .mk-puts{color:var(--loss)} .mk-neither{color:var(--flat)}
@@ -806,7 +829,7 @@ table.gs-t tr.r-en td.k{box-shadow:inset 3px 0 0 var(--accent)} table.gs-t tr.r-
 <header class="top wrap">
   <div class="topbar">
     <div class="brand"><h1>Setup Library</h1><span>Gamma and options flow setups that led to big moves</span></div>
-    <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="cases" aria-selected="true">Library</button><button type="button" role="tab" data-tab="reads" aria-selected="false">Reads</button><button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist</button><button type="button" role="tab" data-tab="bt" aria-selected="false">Backtest</button><button type="button" role="tab" data-tab="st" aria-selected="false">Stats</button><button type="button" role="tab" data-tab="mk" aria-selected="false">Market</button><button type="button" role="tab" data-tab="ix" aria-selected="false">Index flow</button><button type="button" role="tab" data-tab="sx" aria-selected="false">Stock flow</button><button type="button" role="tab" data-tab="rp" aria-selected="false">Daily report</button><button type="button" role="tab" data-tab="fd" aria-selected="false">Flow of the day</button><button type="button" role="tab" data-tab="gs" aria-selected="false">Gamma Setups</button><button type="button" role="tab" data-tab="ti" aria-selected="false">Trade Ideas</button></nav>
+    <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="cases" aria-selected="true">Library</button><button type="button" role="tab" data-tab="reads" aria-selected="false">Reads</button><button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist</button><button type="button" role="tab" data-tab="bt" aria-selected="false">Backtest</button><button type="button" role="tab" data-tab="st" aria-selected="false">Stats</button><button type="button" role="tab" data-tab="mk" aria-selected="false">Market</button><button type="button" role="tab" data-tab="sy" aria-selected="false">Stories</button><button type="button" role="tab" data-tab="ix" aria-selected="false">Index flow</button><button type="button" role="tab" data-tab="sx" aria-selected="false">Stock flow</button><button type="button" role="tab" data-tab="rp" aria-selected="false">Daily report</button><button type="button" role="tab" data-tab="fd" aria-selected="false">Flow of the day</button><button type="button" role="tab" data-tab="gs" aria-selected="false">Gamma Setups</button><button type="button" role="tab" data-tab="ti" aria-selected="false">Trade Ideas</button></nav>
     <button class="btn" id="btn-guide" type="button">Grading guide</button>
     <button class="btn" id="btn-export-json" type="button">Export JSON</button>
     <button class="btn" id="btn-export-csv" type="button">Export CSV</button>
@@ -982,6 +1005,14 @@ table.gs-t tr.r-en td.k{box-shadow:inset 3px 0 0 var(--accent)} table.gs-t tr.r-
       <p class="hint" style="margin:8px 0 0">A read of the market, not a signal. The Vibe is a label worked out from price and flow every 5 minutes; it never changes a setup's score, alert, stop or exit. Prices are about 15 minutes delayed. Times are Eastern. Not financial advice.</p>
     </div>
     <div id="mk-body" class="rp-sec"></div>
+  </div>
+</main>
+<main class="wrap" id="sy-view" hidden>
+  <div class="ix sy">
+    <div class="panel" style="padding:12px 16px">
+      <div class="ix-top"><div class="chips" id="sy-pick"></div><span class="hint" id="sy-upd"></span></div>
+    </div>
+    <div id="sy-body" class="rp-sec"></div>
   </div>
 </main>
 <main class="wrap" id="fd-view" hidden>
@@ -2695,7 +2726,7 @@ let reads=[], readSel=null, readKind="intraday", comments=null;
 try{readSel=localStorage.getItem("casebook-read")}catch(e){}
 function setTab(t){
   document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  $("#cases-view").hidden=t!=="cases"&&t!=="bt";$("#reads-view").hidden=t!=="reads";$("#watch-view").hidden=t!=="watch";$("#ix-view").hidden=t!=="ix"&&t!=="sx";$("#rp-view").hidden=t!=="rp";$("#fd-view").hidden=t!=="fd";$("#st-view").hidden=t!=="st";$("#mk-view").hidden=t!=="mk";$("#gs-view").hidden=t!=="gs";$("#ti-view").hidden=t!=="ti";
+  $("#cases-view").hidden=t!=="cases"&&t!=="bt";$("#reads-view").hidden=t!=="reads";$("#watch-view").hidden=t!=="watch";$("#ix-view").hidden=t!=="ix"&&t!=="sx";$("#rp-view").hidden=t!=="rp";$("#fd-view").hidden=t!=="fd";$("#st-view").hidden=t!=="st";$("#mk-view").hidden=t!=="mk";$("#sy-view").hidden=t!=="sy";$("#gs-view").hidden=t!=="gs";$("#ti-view").hidden=t!=="ti";
   btOn=t==="bt";$("#bt-sec").hidden=!btOn;$("#list-sec").hidden=btOn;$("#live-sec").style.display=btOn?"none":"";
   ["#btn-export-json","#btn-export-csv","#lbl-import","#btn-new"].forEach(s=>$(s).style.display=t==="cases"?"":"none");
   try{localStorage.setItem("casebook-tab",t)}catch(e){}
@@ -2707,6 +2738,7 @@ function setTab(t){
   if(t==="fd")renderFD();
   if(t==="st")renderST();
   if(t==="mk")renderMK();
+  if(t==="sy")renderSY();
   if(t==="gs")renderGS();
   if(t==="ti")renderTI();
 }
@@ -3115,6 +3147,102 @@ function rpPick(id){rpSel=id;try{localStorage.setItem("casebook-rp",id)}catch(e)
 $("#rp-pick").onclick=e=>{const b=e.target.closest(".chip");if(b)rpPick(b.dataset.v)};
 $("#rp-pick").onchange=e=>{if(e.target.id==="rp-date")rpPick(e.target.value)};
 $("#rp-jump").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const el=$("#rp-s"+b.dataset.j);if(el)el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+/* ---------- stories (one ticker's day told through flow, gamma and levels; stories/{DATE-TICKER}) ---------- */
+let syDocs=[], sySel=null, syStep=1, syActive=-1, syHover=-1, syBars=[], syL={}, syRO=null;
+const SY_KIND={SWEEP:"Sweep",BLOCK:"Block",MULTI:"Spread leg",SPLIT:"Split"};
+const syT=t=>{const d=new Date((t-5*3600)*1000);const h=d.getUTCHours(),m=d.getUTCMinutes();return (h>12?h-12:h)+":"+String(m).padStart(2,"0")};
+const syM=v=>{const a=Math.abs(v);return (v<0?"−":"")+"$"+(a>=1e6?(a/1e6).toFixed(a>=1e7?0:1)+"M":Math.round(a/1e3)+"K")};
+function syDoc(){return syDocs.find(x=>x.id===sySel)}
+function syPrints(S){return (S.prints||[]).map(p=>({ts:p[0],cp:p[1],k:p[2],exp:p[3],fill:p[4],kind:p[5],prem:+p[6],side:p[5]==="MULTI"?"mid":p[8]}))}
+function syGex(S,t){const G=S.gex||[];let g=G[0]||[0,"",null];for(const x of G)if(x[0]<=t)g=x;return g}
+function syBuild(S){
+  const B=S.bars||[];if(!B.length){syBars=[];return}const T0=B[0][0];let bars=[];
+  for(const b of B){const i=Math.floor((b[0]-T0)/60/syStep);let x=bars[i];
+    if(!x)x=bars[i]={t:T0+i*syStep*60,o:b[1],h:b[2],l:b[3],c:b[4],pr:[],net:0};else{x.h=Math.max(x.h,b[2]);x.l=Math.min(x.l,b[3]);x.c=b[4]}}
+  bars=bars.filter(Boolean);
+  for(const p of syPrints(S)){if(p.ts<T0)continue;const i=Math.min(bars.length-1,Math.floor((p.ts-T0)/60/syStep)),x=bars[i];if(!x)continue;x.pr.push(p);if(p.side==="bull")x.net+=p.prem;else if(p.side==="bear")x.net-=p.prem}
+  let run=0;for(const x of bars){run+=x.net;x.run=run;x.pr.sort((a,b)=>b.prem-a.prem)}
+  syBars=bars;
+}
+function syDraw(){
+  const S=syDoc(),fig=$("#sy-fig"),s=$("#sy-svg");if(!S||!fig||!s||!syBars.length)return;
+  const W=fig.clientWidth,H=fig.clientHeight,small=W<520;if(W<120||H<200)return;
+  const bars=syBars,n=bars.length,T0=bars[0].t,R=small?44:58,lft=6,top=22,ph=Math.round(H*.66),gs=ph+top+6,fy=gs+14,fh=H-fy-18,pw=W-lft-R,cw=pw/n;
+  const LV=S.levels||[];let lo=Math.min(...bars.map(b=>b.l)),hi=Math.max(...bars.map(b=>b.h));const pad=(hi-lo)*.04;lo-=pad;hi+=pad;
+  const y=v=>top+(hi-v)/(hi-lo)*ph,x=i=>lft+(i+.5)*cw,F='font-family="IBM Plex Mono,monospace"';
+  syL={lft,cw,n};let o="",lastChip=-99;
+  (S.chapters||[]).forEach((c,k)=>{const a=Math.floor(c.a/syStep),b=Math.min(n,Math.ceil((c.b==null?1e6:c.b)/syStep));if(a>=n)return;
+    const x0=lft+a*cw,x1=lft+b*cw;o+=`<rect x="${x0}" y="${top}" width="${Math.max(0,x1-x0)}" height="${H-top-18}" fill="${syActive===k?"rgba(255,165,61,.09)":k%2?"rgba(255,255,255,.02)":"transparent"}"/><line x1="${x0}" x2="${x0}" y1="${top}" y2="${H-18}" stroke="rgba(255,255,255,.07)"/>`;
+    if(x0-lastChip<22)return;lastChip=x0;o+=`<circle cx="${x0+11}" cy="${top-11}" r="9" fill="${syActive===k?"#ffa53d":"#1c1c20"}" stroke="rgba(255,255,255,.15)"/><text x="${x0+11}" y="${top-7}" text-anchor="middle" font-size="11" ${F} fill="${syActive===k?"#1d0f06":"#a2a2ab"}">${k+1}</text>`});
+  const st=(hi-lo)>60?20:(hi-lo)>25?10:5;
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)o+=`<line x1="${lft}" x2="${lft+pw}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.04)"/><text x="${W-R+6}" y="${y(v)+4}" font-size="11" ${F} fill="#7c7c86">${v}</text>`;
+  for(const l of LV){if(l.p<lo||l.p>hi||l.g)continue;const yy=y(l.p);o+=`<line x1="${lft}" x2="${lft+pw}" y1="${yy}" y2="${yy}" stroke="rgba(255,210,94,.35)" stroke-dasharray="5 4"/>`;
+    if(!l.nl&&!small)o+=`<text x="${lft+pw-4}" y="${yy-4}" text-anchor="end" font-size="11" ${F} fill="rgba(255,210,94,.8)" paint-order="stroke" stroke="#0e0e10" stroke-width="3">${esc(l.l)} ${esc(l.s)}</text>`}
+  let gp="",prev=false;bars.forEach((b,i)=>{const f=+syGex(S,b.t)[2],ok=f>=lo&&f<=hi;if(ok)gp+=(prev?"L":"M")+(lft+i*cw)+" "+y(f)+"H"+(lft+(i+1)*cw);prev=ok});
+  o+=`<path d="${gp}" fill="none" stroke="#9ec5ff" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+  bars.forEach((b,i)=>{const c=b.c>=b.o?"#5be49b":"#ff6f61",bw=Math.max(1,cw*.7);o+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${c}"/><rect x="${x(i)-bw/2}" y="${y(Math.max(b.o,b.c))}" width="${bw}" height="${Math.max(1,Math.abs(y(b.o)-y(b.c)))}" fill="${c}"/>`});
+  bars.forEach((b,i)=>{let ub=0,db=0;for(const p of b.pr){if(p.side==="mid"||p.prem<1e6)continue;const r=Math.min(16,3+Math.sqrt(p.prem/1e6)*3.2);
+    if(p.side==="bull"){const cy=y(b.l)+6+ub+r;ub+=2*r+2;o+=`<circle cx="${x(i)}" cy="${cy}" r="${r}" fill="rgba(91,228,155,.25)" stroke="#5be49b"/>`}
+    else{const cy=y(b.h)-6-db-r;db+=2*r+2;o+=`<circle cx="${x(i)}" cy="${cy}" r="${r}" fill="rgba(255,111,97,.25)" stroke="#ff6f61"/>`}}});
+  const lb=bars[n-1];o+=`<rect x="${W-R+2}" y="${y(lb.c)-9}" width="${R-4}" height="18" rx="4" fill="#ffa53d"/><text x="${W-R+6}" y="${y(lb.c)+4}" font-size="11" font-weight="600" ${F} fill="#1d0f06">${lb.c.toFixed(1)}</text>`;
+  bars.forEach((b,i)=>{const g=syGex(S,b.t);o+=`<rect x="${lft+i*cw}" y="${gs}" width="${cw+.5}" height="6" fill="${g[1]==="positive"?"rgba(91,228,155,.6)":g[1]==="negative"?"rgba(255,111,97,.6)":"rgba(255,255,255,.1)"}"/>`});
+  const mx=Math.max(1,...bars.map(b=>Math.abs(b.net))),mid=fy+fh/2,rmax=Math.max(1,...bars.map(b=>Math.abs(b.run)));
+  o+=`<line x1="${lft}" x2="${lft+pw}" y1="${mid}" y2="${mid}" stroke="rgba(255,255,255,.1)"/><text x="${W-R+6}" y="${fy+10}" font-size="11" ${F} fill="#7c7c86">Net</text><text x="${W-R+6}" y="${fy+24}" font-size="11" ${F} fill="#ffa53d">Run</text>`;
+  bars.forEach((b,i)=>{if(!b.net)return;const hh=Math.abs(b.net)/mx*fh/2;o+=`<rect x="${x(i)-Math.max(1,cw*.35)}" y="${b.net>0?mid-hh:mid}" width="${Math.max(2,cw*.7)}" height="${hh}" fill="${b.net>0?"#5be49b":"#ff6f61"}"/>`});
+  o+=`<path d="${bars.map((b,i)=>(i?"L":"M")+x(i)+" "+(mid-b.run/rmax*fh/2)).join("")}" fill="none" stroke="#ffa53d" stroke-width="1.6"/>`;
+  bars.forEach((b,i)=>{const m=(b.t-T0)/60;if(m%(small?60:30)===0)o+=`<text x="${x(i)}" y="${H-4}" text-anchor="${i?"middle":"start"}" font-size="11" ${F} fill="#7c7c86">${syT(b.t)}</text>`});
+  if(syHover>=0&&syHover<n)o+=`<line x1="${x(syHover)}" x2="${x(syHover)}" y1="${top}" y2="${H-18}" stroke="rgba(255,210,94,.55)"/>`;
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=o;
+}
+function syTip(i,px){
+  const S=syDoc(),tip=$("#sy-tip"),b=syBars[i];if(!b||!S){tip.style.display="none";return}
+  const g=syGex(S,b.t),ch=(b.c/S.pc-1)*100;
+  const list=b.pr.slice(0,7).map(p=>`<div class="p ${p.side}"><span>${esc(p.k+p.cp+" "+p.exp)} · ${esc(SY_KIND[p.kind]||p.kind)} ${esc(p.fill)}</span><span>${syM(p.prem)}</span></div>`).join("");
+  tip.innerHTML=`<div class="h"><span>${syT(b.t)}${syStep>1?" – "+syT(b.t+syStep*60):""}</span><span class="${ch>=0?"bull":"bear"}">${b.c.toFixed(2)} (${ch>=0?"+":""}${ch.toFixed(2)}%)</span></div>
+    <div class="o">O ${b.o.toFixed(2)} H ${b.h.toFixed(2)} L ${b.l.toFixed(2)}${g[1]?" · gamma "+esc(g[1])+", flip "+esc(g[2]):""}</div>
+    ${list||'<div class="none">No $150K+ prints in this candle</div>'}${b.pr.length>7?`<div class="none">+${b.pr.length-7} smaller prints</div>`:""}
+    ${b.net?`<div class="p"><span>Net single-leg</span><span class="${b.net>=0?"bull":"bear"}">${syM(b.net)}</span></div>`:""}`;
+  tip.style.display="block";const fw=$("#sy-fig").clientWidth,tw=tip.offsetWidth;let lx=px+16;if(lx+tw>fw-4)lx=px-tw-16;if(lx<4)lx=4;tip.style.left=lx+"px";tip.style.top="26px";
+}
+function renderSY(){
+  const body=$("#sy-body");if(!body)return;
+  const list=syDocs.filter(d=>d&&d.date&&Array.isArray(d.bars)).sort((a,b)=>(b.date+b.ticker).localeCompare(a.date+a.ticker));
+  if(!list.find(d=>d.id===sySel)){sySel=(list[0]||{}).id||null;syActive=-1}
+  const S=syDoc();
+  $("#sy-pick").innerHTML=list.slice(0,12).map(x=>`<button type="button" class="chip" data-d="${esc(x.id)}" aria-pressed="${x.id===sySel}">${esc(x.ticker)} ${esc(shortDate(x.date))}</button>`).join("");
+  $("#sy-upd").textContent=S&&S.asOf?"Data to "+S.asOf:"";
+  if(!S){body.innerHTML=`<div class="ix-empty"><b>No stories yet.</b><br>Ask Claude to tell the story of a ticker's day and it lands here.</div>`;return}
+  const B=S.bars,last=B[B.length-1],hiB=B.reduce((a,b)=>b[2]>a[2]?b:a),loB=B.reduce((a,b)=>b[3]<a[3]?b:a),P=syPrints(S);
+  let bu=0,be=0;for(const p of P){if(p.side==="bull")bu+=p.prem;else if(p.side==="bear")be+=p.prem}
+  const g=(S.gex||[]).slice(-1)[0];
+  const tiles=[[loB[3].toFixed(2),"Low, "+syT(loB[0])],[hiB[2].toFixed(2),"High, "+syT(hiB[0])],[last[4].toFixed(2)+" ("+((last[4]/S.pc-1)*100).toFixed(1)+"%)","Last, "+syT(last[0])],[syM(bu)+" / "+syM(be),"Bull / bear single-leg flow"]];
+  if(g)tiles.push([g[1]==="negative"?"Negative":"Positive","Gamma now, flip "+g[2]]);
+  const lv=[...(S.levels||[]).filter(l=>!l.nl),{p:last[4],l:S.ticker+" now",s:last[4].toFixed(2),now:1}].sort((a,b)=>b.p-a.p);
+  body.innerHTML=`<div class="panel"><div class="hint">${esc(S.ticker)} · ${esc(shortDate(S.date))}</div><h1>${esc(S.title||"")}</h1><p class="lede">${esc(S.sub||"")}</p>
+      <div class="sy-tiles">${tiles.map(t=>`<div class="sy-tile"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("")}</div></div>
+    <div class="panel"><div class="sy-bar"><h2>Chart with flow</h2><div class="sy-leg"><span><i style="background:var(--win)"></i>Bullish print</span><span><i style="background:var(--loss)"></i>Bearish print</span><span><i style="background:#9ec5ff;border-radius:2px;height:3px"></i>Gamma flip</span></div>
+      <div class="sy-seg" role="group" aria-label="Candle size"><button type="button" data-step="1" aria-pressed="${syStep===1}">1m</button><button type="button" data-step="5" aria-pressed="${syStep===5}">5m</button></div></div>
+      <div class="sy-fig" id="sy-fig"><svg id="sy-svg" role="img" aria-label="Candles with options flow markers"></svg><div class="sy-tip" id="sy-tip"></div></div>
+      <p class="hint" style="margin:8px 0 0">Bubbles: single-leg prints of $1M and up, sized by premium, bullish under the candle and bearish over it. Strip: gamma regime (green positive, red negative). Bottom: net single-leg flow per candle ($150K+ prints) and the running total. Hover or tap a candle to see its prints.</p></div>
+    <div class="sy-chs">${(S.chapters||[]).map((c,k)=>`<button type="button" class="sy-ch" aria-pressed="${syActive===k}" data-k="${k}"><span class="t">${k+1} · ${esc(c.t)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.k?`<span class="k">${esc(c.k)}</span>`:""}</button>`).join("")}</div>
+    <div class="sy-two"><div class="panel"><div class="sy-bar"><h2>Where it stands</h2></div>${(S.now||[]).map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+      <div class="panel"><div class="sy-bar"><h2>Levels</h2></div><div class="sy-lad">${lv.map(l=>`<div class="${l.now?"now":""}"><span>${esc(l.l)}</span><span>${esc(l.s)}</span></div>`).join("")}</div></div></div>
+    <p class="hint">Bullflow flow and gamma snapshots from the scanner, Yahoo candles (about 15 minutes delayed), times Eastern. Two-leg spreads count as neutral. Bullish = calls at the ask or puts at the bid; bearish = puts at the ask or calls at the bid. A sale at the bid can be a close rather than a new bet. Not financial advice.</p>`;
+  syHover=-1;syBuild(S);
+  const fig=$("#sy-fig");
+  const pick=e=>{const r=fig.getBoundingClientRect(),px=e.clientX-r.left,i=Math.floor((px-syL.lft)/syL.cw);if(i<0||i>=syL.n){syHover=-1;$("#sy-tip").style.display="none";syDraw();return}syHover=i;syDraw();syTip(i,px)};
+  fig.addEventListener("pointermove",pick);fig.addEventListener("pointerdown",pick);
+  fig.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){syHover=-1;$("#sy-tip").style.display="none";syDraw()}});
+  if(syRO)syRO.disconnect();syRO=new ResizeObserver(()=>{syDraw();$("#sy-tip").style.display="none"});syRO.observe(fig);
+  syDraw();
+}
+$("#sy-view").addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(c&&c.dataset.d){sySel=c.dataset.d;syActive=-1;renderSY();return}
+  const st=e.target.closest("[data-step]");if(st){syStep=+st.dataset.step;for(const b of st.parentElement.children)b.setAttribute("aria-pressed",b===st);syHover=-1;$("#sy-tip").style.display="none";syBuild(syDoc());syDraw();return}
+  const ch=e.target.closest(".sy-ch");if(ch){const k=+ch.dataset.k;syActive=syActive===k?-1:k;for(const x of ch.parentElement.children)x.setAttribute("aria-pressed",+x.dataset.k===syActive);syDraw();
+    if(syActive>=0)$("#sy-fig").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
+});
+
 /* ---------- market (The Vibe, positioning, net flow, flow map; market/{date} from scanner/market.py) ---------- */
 let mkDocs=[], mkSel=null, mkSym="QQQ", mkNF="all", mkFM="stocks";
 const MK_SIDE={calls:"Calls",puts:"Puts",neither:"Neither"};
@@ -3478,7 +3606,7 @@ $("#mig-go").onclick=async()=>{
 };
 /* ---------- boot ---------- */
 buildFilters();renderLegend();render();
-try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t==="bt"||t==="ix"||t==="sx"||t==="rp"||t==="fd"||t==="st"||t==="mk"||t==="gs")setTab(t)}catch(e){}
+try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t==="bt"||t==="ix"||t==="sx"||t==="rp"||t==="fd"||t==="st"||t==="mk"||t==="sy"||t==="gs")setTab(t)}catch(e){}
 (async()=>{
   const C=window.claude;
   if(!C||!C.use){loaded=true;notice("Saving isn't available here. Entries you add will last until you close the page.");render();return}
@@ -3494,6 +3622,7 @@ try{const t=localStorage.getItem("casebook-tab");if(t==="reads"||t==="watch"||t=
   db.collection("optionsBT").onSnapshot(snap=>{const m={};snap.docs.forEach(s=>{const d=s.data();m[d.date||s.id]=d});optByDay=m;if(btOn)renderBT()},()=>{});
   db.collection("indexFlow").onSnapshot(snap=>{ixDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ix-view").hidden)renderIX()},()=>{});
   db.collection("questions").onSnapshot(snap=>{qaDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#ix-view").hidden)renderQA()},()=>{});
+  db.collection("stories").onSnapshot(snap=>{syDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#sy-view").hidden)renderSY()},()=>{});
   db.collection("market").onSnapshot(snap=>{mkDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#mk-view").hidden)renderMK()},()=>{});
   db.collection("flowDay").onSnapshot(snap=>{fdDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#fd-view").hidden)renderFD()},()=>{});
   db.collection("reports").onSnapshot(snap=>{rpDocs=snap.docs.map(s=>({id:s.id,...s.data()}));if(!$("#rp-view").hidden)renderRP()},()=>{});
