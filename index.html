@@ -220,6 +220,12 @@ html.fx-s-h3 h3 { width: fit-content; max-width: 100%; }
   html.fx-pulse body::before { animation: none; opacity: .3; } html.fx-pulse body::after { animation: none; opacity: .18; }
   html.fx-s-brand .brand, html.fx-s-h3 h3, html.fx-s-tk .tk { animation: none; background-position: 50% 0; }
 }
+/* ---- Wide screens (royo 12/09): use the side space and scale the board up. CSS only; phones and narrow windows unchanged. Undo: delete this block. ---- */
+@media (min-width: 1300px) {
+  .wrap { max-width: 1800px; }
+  .wrap > :not(dialog) { zoom: 1.12; }   /* the chart window keeps its own size */
+}
+@media (min-width: 1650px) { .wrap > :not(dialog) { zoom: 1.22; } }
 </style>
 </head>
 <body>
