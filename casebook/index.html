@@ -776,6 +776,13 @@ button.tv-print:hover{border-color:var(--accent)}
 .mk-wt{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-family:var(--f-data);font-size:11px;white-space:nowrap}
 .mk-why{margin:6px 0;font-size:13px;max-width:100ch} .mk-why b{color:var(--muted);font-weight:600}
 .mk-tl{position:relative;height:22px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.04);margin-top:12px} .mk-tl i{position:absolute;top:0;bottom:0}
+.mk-vc{position:relative;margin-top:12px;border-radius:8px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.mk-vc svg{display:block;width:100%;height:auto} .mk-vc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mk-vro{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;font-family:var(--f-data);font-size:12px;color:var(--muted);min-height:20px}
+.mk-vro b{font-family:var(--f-display);font-size:15px} .mk-vro .tg{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.mk-vro .tg.back{color:var(--accent);border-color:var(--accent)}
+.mk-vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .mk-vchips button{font-family:var(--f-data);font-size:11px;font-weight:600;color:var(--fg);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer}
+.mk-vchips button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px} .mk-vchips button[aria-pressed="true"]{border-color:var(--fg);background:rgba(255,255,255,.1)}
 .mk-dots{position:relative;height:14px;margin-top:3px} .mk-dots i{position:absolute;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--accent)}
 .mk-ax{display:flex;justify-content:space-between;font-family:var(--f-data);font-size:10px;color:var(--muted);margin-top:2px}
 .mk-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--muted);margin-top:6px} .mk-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -3404,8 +3411,62 @@ function mkFlowSVG(P,open,close){
     ${[0,.25,.5,.75,1].map(f=>{const m=Math.round((open+f*(close-open))/5)*5;return `<text x="${(L+(W-L-R)*f).toFixed(0)}" y="${H-5}" text-anchor="middle" font-size="10" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${Math.floor(m/60)>12?Math.floor(m/60)-12:Math.floor(m/60)}:${String(m%60).padStart(2,"0")}</text>`}).join("")}
   </svg>`;
 }
+/* Vibe timeline (royo 12/15, option B): QQQ price with the Vibe tinted behind it; drag, hover or arrow keys to look back */
+let mkVT=null, mkVG=null, mkVDown=false, mkVDay=null;
+const MK_COL={calls:"#5be49b",puts:"#ff6f61",neither:"#8d8d98"};
+function mkHM(m){const h=Math.floor(m/60);return (h>12?h-12:h)+":"+String(m%60).padStart(2,"0")}
+function mkVibeChart(d,R,F,open,close){
+  if(mkVDay!==d.id){mkVDay=d.id;mkVT=null}
+  let pts=F.filter(p=>+p.qqq>0&&toMin(p.t)!=null).map(p=>({m:toMin(p.t),v:+p.qqq}));
+  if(pts.length<2)pts=R.filter(r=>r.inputs&&r.inputs.anchor&&+r.inputs.anchor.close>0&&toMin(r.t)!=null).map(r=>({m:toMin(r.t),v:+r.inputs.anchor.close}));
+  const segs=R.filter(r=>toMin(r.t)!=null).map((r,i,A)=>({a:toMin(r.t),b:i+1<A.length?toMin(A[i+1].t):Math.min(close,toMin(r.t)+5),s:mkSide(r.side),w:r.weight||"",r}));
+  if(pts.length<2||!segs.length){mkVG=null;return ""}
+  pts.sort((a,b)=>a.m-b.m);
+  const W=900,H=190,T=10,B=10,end=Math.min(close,Math.max(pts[pts.length-1].m,segs[segs.length-1].b));
+  const X=m=>W*Math.min(1,Math.max(0,(m-open)/(close-open)));
+  const lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v)),Y=v=>T+(H-T-B)*(1-(v-lo)/((hi-lo)||1));
+  const at=m=>{let q=pts[0];for(const p of pts){if(p.m<=m)q=p;else break}return q.v};
+  const flips=segs.filter((g,i)=>i>0&&g.s!==segs[i-1].s);
+  const runs=[];for(const g of segs){const l=runs[runs.length-1];if(l&&l.s===g.s&&l.w===g.w)l.b=g.b;else runs.push({a:g.a,b:g.b,s:g.s,w:g.w})}
+  mkVG={W,open,close,end,segs,flips,at,Y,first:segs[0].a};
+  return `<div class="mk-vc" id="mk-vchart" tabindex="0" role="slider" aria-label="The Vibe through the day over the QQQ price. Use the arrow keys to move through time."><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="QQQ price with the Vibe as background color">
+    <defs><pattern id="mk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#55555e" stroke-width="2"/></pattern></defs>
+    <rect width="${W}" height="${H}" fill="rgba(255,255,255,.035)"/>
+    <rect x="0" y="0" width="${X(segs[0].a).toFixed(1)}" height="${H}" fill="url(#mk-hatch)" opacity=".5"/>
+    ${runs.map(g=>`<rect x="${X(g.a).toFixed(1)}" y="0" width="${Math.max(.5,X(g.b)-X(g.a)).toFixed(1)}" height="${H}" fill="${MK_COL[g.s]}" opacity="${g.s==="neither"?.1:g.w==="half"?.13:.28}"/>`).join("")}
+    ${flips.map(g=>`<line x1="${X(g.a).toFixed(1)}" x2="${X(g.a).toFixed(1)}" y1="0" y2="${H}" stroke="rgba(255,255,255,.28)" stroke-dasharray="2 3"/>`).join("")}
+    <polyline fill="none" stroke="#f3f3f5" stroke-width="1.8" stroke-linejoin="round" points="${pts.map(p=>X(p.m).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")}"/>
+    ${flips.map(g=>`<circle cx="${X(g.a).toFixed(1)}" cy="${Y(at(g.a)).toFixed(1)}" r="4.5" fill="${MK_COL[g.s]}" stroke="#08080a" stroke-width="2"/>`).join("")}
+    <text x="${W-6}" y="${T+9}" text-anchor="end" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">QQQ ${mkPx(hi)}</text><text x="${W-6}" y="${H-B+2}" text-anchor="end" font-size="11" fill="#a2a2ab" font-family="IBM Plex Mono,monospace">${mkPx(lo)}</text>
+    <line id="mk-vcur" y1="0" y2="${H}" stroke="#fff" stroke-width="1.5"/><circle id="mk-vdot" r="5" fill="#fff" stroke="#08080a" stroke-width="2"/></svg></div>`;
+}
+function mkVibeTail(){const g=mkVG;if(!g)return "";const flips=g.flips;
+  return `<div class="mk-vro" id="mk-vro"></div>
+    <div class="mk-vchips" id="mk-vchips">${flips.map(g=>`<button type="button" data-vt="${g.a}" aria-pressed="false"><i style="background:${MK_COL[g.s]}"></i>${mkHM(g.a)} ${MK_SIDE[g.s]}</button>`).join("")}<button type="button" data-vt="now" aria-pressed="true">Latest</button></div>`;
+}
+function mkVibeCur(){
+  const g=mkVG,line=document.getElementById("mk-vcur");if(!g||!line)return;
+  const live=mkVT==null,m=live?g.end:Math.max(g.open,Math.min(g.end,mkVT)),x=g.W*(m-g.open)/(g.close-g.open),px=g.at(m);
+  let i=-1;for(let k=0;k<g.segs.length;k++)if(g.segs[k].a<=(live?m-.01:m))i=k;
+  const sg=i<0?null:g.segs[i];let j=i;while(j>0&&g.segs[j-1].s===sg.s)j--;
+  line.setAttribute("x1",x.toFixed(1));line.setAttribute("x2",x.toFixed(1));const dot=document.getElementById("mk-vdot");dot.setAttribute("cx",x.toFixed(1));dot.setAttribute("cy",g.Y(px).toFixed(1));
+  document.getElementById("mk-vro").innerHTML=(sg?`<b style="color:${MK_COL[sg.s]}">${MK_SIDE[sg.s]}</b>${sg.w?`<span>${esc(sg.w)} weight</span>`:""}<span>since ${mkHM(g.segs[j].a)} ET</span>`:`<b style="color:${MK_COL.neither}">No read yet</b><span>first read at ${mkHM(g.first)} ET</span>`)
+    +`<span>at ${mkHM(Math.round(m))} ET</span><span>QQQ ${mkPx(px)}</span><span class="tg${live?"":" back"}">${live?"Latest":"Looking back"}</span>`
+    +(!live&&sg&&sg.r.why?`<span style="flex-basis:100%;font-family:var(--f-body);font-size:13px">${esc(sg.r.why)}</span>`:"");
+  const c=document.getElementById("mk-vchart");c.setAttribute("aria-valuemin",g.open);c.setAttribute("aria-valuemax",g.end);c.setAttribute("aria-valuenow",Math.round(m));c.setAttribute("aria-valuetext",mkHM(Math.round(m))+" ET, "+(sg?MK_SIDE[sg.s]:"no read yet"));
+  document.querySelectorAll("#mk-vchips button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vt==="now"?live:!live&&+b.dataset.vt===Math.round(m))));
+}
+function mkVibeAt(e){const c=e.target.closest&&e.target.closest("#mk-vchart"),g=mkVG;if(!c||!g)return false;
+  const r=c.getBoundingClientRect(),m=Math.round(g.open+(e.clientX-r.left)/r.width*(g.close-g.open));mkVT=m>=g.end?null:Math.max(g.open,m);mkVibeCur();return true}
+document.addEventListener("pointerdown",e=>{if(mkVibeAt(e))mkVDown=true});
+document.addEventListener("pointermove",e=>{if(mkVDown||e.pointerType==="mouse")mkVibeAt(e)});
+document.addEventListener("pointerup",()=>{mkVDown=false});document.addEventListener("pointercancel",()=>{mkVDown=false});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mk-vchips button");if(!b)return;mkVT=b.dataset.vt==="now"?null:+b.dataset.vt;mkVibeCur()});
+document.addEventListener("keydown",e=>{const g=mkVG;if(!g||!e.target.closest||!e.target.closest("#mk-vchart"))return;const k=e.key;
+  if(k==="ArrowLeft"||k==="ArrowRight"){e.preventDefault();const m=(mkVT==null?g.end:mkVT)+(k==="ArrowLeft"?-1:1)*(e.shiftKey?15:5);mkVT=m>=g.end?null:Math.max(g.open,m);mkVibeCur()}
+  else if(k==="Home"){e.preventDefault();mkVT=g.open;mkVibeCur()}else if(k==="End"){e.preventDefault();mkVT=null;mkVibeCur()}});
 function renderMK(){
-  const body=$("#mk-body");if(!body)return;
+  const body=$("#mk-body");if(!body)return;setTimeout(mkVibeCur,0);
   const list=mkDocs.filter(d=>d&&d.date).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   if(!list.find(d=>d.id===mkSel))mkSel=(list.find(d=>!d.sample)||list[0]||{}).id||null;
   const d=list.find(x=>x.id===mkSel);
@@ -3423,9 +3484,9 @@ function renderMK(){
     ${now?`<div class="mk-top"><div><div class="mk-big mk-${side}">${MK_SIDE[side]}</div><div class="sub">${since?"since "+esc(since)+" ET":""}${now.t?" · read at "+esc(now.t):""}</div></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${now.weight?`<span class="mk-wt">${esc(String(now.weight).toUpperCase())} WEIGHT</span>`:""}${inp.anchor&&inp.anchor.close!=null?`<span class="mk-wt">QQQ ${mkPx(inp.anchor.close)}</span>`:""}${inp.second&&inp.second.close!=null?`<span class="mk-wt">SPY ${mkPx(inp.second.close)}</span>`:""}${fl.net!=null?`<span class="mk-wt">NET FLOW ${mkM(fl.net)}</span>`:fl.state&&fl.state!=="ok"?`<span class="mk-wt">FLOW UNAVAILABLE</span>`:""}${inp.gammaSign?`<span class="mk-wt">${esc(String(inp.gammaSign).toUpperCase())} GAMMA</span>`:""}</div></div>
       ${now.why?`<p class="mk-why"><b>Why:</b> ${esc(now.why)}</p>`:""}${now.flipText?`<p class="mk-why"><b>What flips it:</b> ${esc(now.flipText)}</p>`:""}`:`<p class="hint">No read yet today. The first one comes at 9:46 AM ET, once the opening 15 minutes have set the range.</p>`}
-    <div class="mk-tl">${seg}</div><div class="mk-dots" aria-label="when setups alerted">${dots}</div>
-    <div class="mk-ax"><span>9:30</span><span>${close<=780?"11:15":"12:45"}</span><span>${close<=780?"1:00 PM":"4:00 PM"}</span></div>
-    <div class="mk-key"><span><i style="background:var(--win)"></i>Calls</span><span><i style="background:var(--loss)"></i>Puts</span><span><i style="background:var(--flat);opacity:.5"></i>Neither</span><span>paler = half weight</span><span><i style="background:var(--accent);border-radius:50%"></i>your setups alerted</span></div></div>`;
+    ${mkVibeChart(d,R,(Array.isArray((d.netflow||{}).all)?d.netflow.all:[]).filter(p=>p&&p.t),open,close)||`<div class="mk-tl">${seg}</div>`}<div class="mk-dots" aria-label="when setups alerted">${dots}</div>
+    <div class="mk-ax"><span>9:30</span><span>${close<=780?"11:15":"12:45"}</span><span>${close<=780?"1:00 PM":"4:00 PM"}</span></div>${mkVibeTail()}
+    <div class="mk-key"><span><i style="background:var(--win)"></i>Calls</span><span><i style="background:var(--loss)"></i>Puts</span><span><i style="background:var(--flat);opacity:.5"></i>Neither</span><span>paler = half weight</span><span>dot on the line = the Vibe changed · drag across the chart to look back</span><span><i style="background:var(--accent);border-radius:50%"></i>your setups alerted</span></div></div>`;
   const reads=`<div class="mk-two"><div class="panel"><div class="hd"><h2>Reads today</h2><span class="sub">${chg.length} change${chg.length===1?"":"s"} out of ${R.length} reads</span></div>
       ${chg.length?`<ul class="mk-reads">${chg.slice().reverse().map(r=>{const s=mkSide(r.side);return `<li style="border-left-color:var(--${s==="calls"?"win":s==="puts"?"loss":"flat"})"><span class="t">${esc(r.t)}</span><b>${MK_SIDE[s]}${r.weight?", "+esc(r.weight)+" weight":""}</b><br>${esc(r.why||"")}</li>`}).join("")}</ul>`:`<p class="hint">No reads yet.</p>`}</div>
     <div class="panel"><div class="hd"><h2>How the Vibe is worked out</h2></div><ol class="mk-rules">
